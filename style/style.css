@@ -1,0 +1,108 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+nav{
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    /* background-color: rgba(255, 255, 255, 0.068); */
+    /* backdrop-filter: blur(5px); */
+    position: fixed;
+    top: 0;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 999;
+}
+.navLogo{
+    width: 150px;
+}
+.navRight{
+    display: flex;
+    list-style: none;
+    justify-content: space-around;
+    gap: 5px;
+    width: 10%;
+}
+.navItem{
+    background-color: rgba(255, 255, 255, 0.231);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 50%;
+}
+.jumbotron{
+    width: 100%;
+    height: 100vh;
+    background-image: url(../assets/jumbotronNew.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding: 30px;
+    align-items: center;
+    position: relative;
+}
+.jumbotronLeft{
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 20px;
+    width: 35%;
+    height: 80vh;
+    /* background-color: aqua; */
+}
+.jumbotronDesk{
+    width: 100%;
+    color: white;
+    font-size: small;
+    font-weight: lighter;
+}
+.jumbotronBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    align-self: self-start;
+    color: white;
+    background-color: rgba(248, 248, 248, 0.203);
+    backdrop-filter: blur(10px);
+    font-size: small;
+    border-radius: 30px;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+#myModel1{
+    width: 500px;
+    height: 80vh;
+    max-width: 100%;
+    /* background-color: aqua; */
+    filter: contrast(115%) saturate(80%) drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.422));
+}
+.jumbotronArrowBox {
+    position: absolute;
+    width: 100%;
+    left: 0; 
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px; 
+}
+.jumbotronArrow{
+    background-color: rgba(255, 255, 255, 0.096);
+    backdrop-filter: blur(5px);
+    padding: 5px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 50%;
+    font-size: x-large;
+}

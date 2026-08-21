@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLIND - Home Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <nav>
+        <img class="navLogo" src="assets/BlindSpider.png" alt="">
+        <ul class="navRight">
+            <li class="navItem navSearch"><i class="bx bx-search"></i></li>
+            <li class="navItem navCart"><i class="bx bx-shopping-bag"></i></li>
+            <li class="navItem navUser"><i class="bx bx-user"></i></li>
+            <li class="navItem navBars"><i class="bx bx-menu"></i></li>
+        </ul>
+    </nav>
+    <div class="jumbotronSpider jumbotron">
+        <div class="jumbotronLeft">
+            <p class="jumbotronDesk">"Unbox the multiverse. Collect exclusive Spider-Man suits, rare secret variants, and premium mini figures crafted for true web-slingers."</p>
+            <a href="#a" class="jumbotronBtn">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="jumbotronRight">
+            <model-viewer 
+                id="myModel1"
+                src="assets/BlindBoxNew.glb" 
+                auto-rotate
+                loading="lazy"
+                camera-orbit="160deg 80deg 100%"
+                orientation="-20deg 0deg -40deg"
+            >
+            </model-viewer>
+        </div>
+        <div class="jumbotronArrowBox">
+            <a class="arrowLeft jumbotronArrow" href="#"><i class="fas fa-arrow-left"></i></a>
+            <a class="arrowRight jumbotronArrow" href="#"><i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+
+
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+
+</body>
+</html>
