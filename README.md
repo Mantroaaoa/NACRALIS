@@ -1,193 +1,396 @@
-# 🎁 BlindBox Couple — Backend Documentation
+# 🎁 BLIND — BlindBox Couple E-Commerce Platform
 
-> Dokumentasi lengkap arsitektur backend untuk toko BlindBox Couple, mencakup strategi data SQL vs RAG, AI chatbot, dan panduan implementasi.
+> Platform e-commerce toko blind box bertema pasangan/couple, dilengkapi AI Chatbot dengan arsitektur RAG (Retrieval-Augmented Generation) untuk customer service otomatis 24 jam.
 
----
-
-## 📁 Struktur Folder Backend
-
-```
-backend/
-├── .env                        # API keys (Groq, DeepSeek)
-├── .gitignore
-├── package.json                # Dependencies & scripts
-├── server.js                   # Server utama (stateless chat)
-├── serverWithSession.js        # Server dengan session chat (in-memory)
-├── controllers/                # (Placeholder untuk controller terpisah)
-└── database/
-    ├── db.js                   # Koneksi MySQL pool (mysql2)
-    ├── migrate.js              # Script migrasi tabel
-    ├── seed.js                 # Script seeding data awal
-    └── schema/
-        └── init.sql            # DDL schema semua tabel
-```
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
+![Node](https://img.shields.io/badge/Node.js-18%2B-green)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
+![License](https://img.shields.io/badge/license-private-red)
 
 ---
 
-## ⚙️ Tech Stack
+## 📖 Tentang Proyek
 
-| Komponen       | Teknologi                          |
-|----------------|------------------------------------|
-| Runtime        | Node.js (native `http` module)     |
-| Database       | MySQL (via `mysql2`)               |
-| AI Provider    | DeepSeek (`deepseek-chat` model)   |
-| AI Fallback    | Groq SDK (backup provider)         |
-| API Client     | OpenAI SDK (dipakai untuk DeepSeek)|
-| Dev Tool       | Nodemon (hot-reload)               |
+**BLIND** adalah platform toko online yang menjual blind box figure bertema couple. Proyek ini dibangun dari nol menggunakan **Node.js native** (tanpa framework) sebagai bagian dari pembelajaran arsitektur backend, dan mengintegrasikan **LLM (Large Language Model)** sebagai virtual assistant toko.
 
----
+### ✨ Fitur Utama
 
-## 1️⃣ Mana Data yang Tetap di SQL?
-
-Data **transaksional** dan **struktural** yang membutuhkan relasi, konsistensi, dan query CRUD tetap disimpan di **MySQL**.
-
-| Tabel       | Isi Data                                  | Alasan Tetap di SQL                        |
-|-------------|-------------------------------------------|--------------------------------------------|
-| `users`     | Akun pengguna & admin                     | Auth, relasi FK, role-based access         |
-| `products`  | Katalog produk blindbox                   | CRUD admin, harga dinamis, stok real-time  |
-| `carts`     | Keranjang belanja per user                | Relasi user↔product, quantity tracking     |
-| `orders`    | Transaksi & status pembayaran             | Payment gateway webhook, audit trail       |
-
-### Kesimpulan SQL:
-> Semua data yang **berubah secara real-time** (stok, harga, status pesanan) dan membutuhkan **integritas referensial** (foreign key) wajib tetap di SQL.
+| Fitur | Deskripsi |
+|---|---|
+| 🛍️ **Katalog Produk** | Browse & pencarian produk blind box |
+| 🔐 **Autentikasi** | Login multi-role (admin & customer) |
+| 🛒 **Shopping Cart** | Keranjang belanja per pengguna |
+| 💳 **Payment Gateway** | Integrasi webhook status pembayaran |
+| 🤖 **AI Chatbot** | Customer service otomatis dengan konteks percakapan |
+| 🧠 **RAG Pipeline** | Jawaban AI berbasis knowledge base (anti-halusinasi) |
 
 ---
 
-## 2️⃣ Mana Data yang Masuk RAG?
+## 🏗️ Arsitektur Sistem
 
-Data **pengetahuan statis** dan **kontekstual** yang digunakan AI chatbot untuk menjawab pertanyaan pelanggan.
+┌─────────────┐ ┌──────────────┐ ┌──────────────┐
+│ Frontend │────▶│ Backend │────▶│ MySQL │
+│ (HTML/JS) │ │ (Node.js) │ │ (SQL Data) │
+└─────────────┘ │ │ └──────────────┘
+│ ┌──────────┐ │ ┌──────────────┐
+│ │ Intent │ │────▶│ Knowledge │
+│ │ Router │ │ │ Base (RAG) │
+│ └──────────┘ │ └──────────────┘
+│ │ ┌──────────────┐
+│ │────▶│ LLM API │
+└──────────────┘ └──────────────┘
 
-| Kategori Knowledge          | Contoh Konten                                                        | Alasan Masuk RAG                       |
-|-----------------------------|----------------------------------------------------------------------|----------------------------------------|
-| **FAQ Toko**                | "Apa itu blindbox?", "Bagaimana cara order?", "Berapa ongkir?"      | Jawaban tetap, jarang berubah          |
-| **Deskripsi Produk Detail** | Lore karakter, cerita series, makna di balik desain couple           | Teks panjang, cocok untuk semantic search |
-| **Kebijakan Toko**          | Kebijakan retur, garansi, pengiriman, jam operasional                | Dokumen statis                         |
-| **Panduan & Tips**          | "Cara merawat figure", "Cara unboxing yang aman"                    | Konten edukatif, jarang di-update      |
-| **Promo & Event**           | "Promo Valentine 2024", "Event blind box couple edisi spesial"      | Konten musiman tapi teks-heavy         |
-| **Tentang Brand**           | Sejarah toko, visi misi, story behind the brand                     | Konten naratif                         |
 
-### Kesimpulan RAG:
-> Semua data yang bersifat **read-only knowledge**, **teks panjang**, dan diakses via **pertanyaan natural language** masuk ke RAG pipeline.
+### Arsitektur AI Chatbot
 
----
+Chatbot menggunakan pendekatan **RAG (Retrieval-Augmented Generation)**:
 
-## 3️⃣ Struktur Tabel `knowledge` (Baru — untuk RAG)
+1. **Retrieve** — Pertanyaan user dicocokkan dengan knowledge base toko (FAQ, kebijakan, panduan) menggunakan full-text search.
+2. **Augment** — Hasil retrieval + data produk real-time dari database diinjeksikan ke system prompt.
+3. **Generate** — LLM menghasilkan jawaban yang terikat pada data resmi toko.
+4. **Guardrails** — Aturan sistem diperkuat setiap turn untuk mencegah jailbreak & halusinasi.
 
-Tabel baru di MySQL untuk menyimpan **source of truth** dokumen knowledge sebelum di-embed ke vector DB.
+| Data | Strategi | Alasan |
+|---|---|---|
+| Produk, stok, harga, transaksi | **SQL** | Real-time, relasional, butuh integritas |
+| FAQ, kebijakan, panduan, lore produk | **RAG** | Teks panjang, diakses via natural language |
 
-```sql
-CREATE TABLE knowledge (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    
-    -- Kategorisasi
-    category ENUM(
-        'faq', 
-        'product_lore', 
-        'policy', 
-        'guide', 
-        'promo', 
-        'about'
-    ) NOT NULL,
-    
-    -- Konten
-    title VARCHAR(255) NOT NULL,              -- Judul/pertanyaan singkat
-    content TEXT NOT NULL,                     -- Isi lengkap knowledge
-    tags VARCHAR(500) DEFAULT NULL,            -- Tag pencarian: "retur,garansi,refund"
-    
-    -- Relasi opsional ke produk
-    product_id INT DEFAULT NULL,              -- NULL jika bukan product-specific
-    
-    -- Metadata
-    is_active BOOLEAN DEFAULT TRUE,           -- Soft delete / nonaktifkan
-    priority INT DEFAULT 0,                   -- Prioritas tampil (0 = normal)
-    
-    -- Timestamps
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    
-    -- Foreign key
-    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
-    
-    -- Index untuk performa
-    INDEX idx_category (category),
-    INDEX idx_active (is_active),
-    FULLTEXT INDEX idx_content_search (title, content)
-);
-```
+### Strategi Fallback
 
-### Penjelasan Kolom:
+Pertanyaan user
+├─ Ditemukan di Knowledge Base → ✅ Jawab dari knowledge
+├─ Hanya ada di katalog produk → ⚠️ Jawab dari katalog
+├─ Tidak ditemukan keduanya → ❌ Graceful fallback (arahkan ke CS)
+└─ LLM/API error → 🚫 Emergency fallback
 
-| Kolom        | Tipe           | Fungsi                                                  |
-|--------------|----------------|---------------------------------------------------------|
-| `category`   | ENUM           | Klasifikasi jenis knowledge untuk filtering             |
-| `title`      | VARCHAR(255)   | Judul pendek, digunakan juga sebagai context snippet    |
-| `content`    | TEXT           | Konten lengkap yang akan di-embed ke vector             |
-| `tags`       | VARCHAR(500)   | Comma-separated tags untuk pre-filtering                |
-| `product_id` | INT (nullable) | Link ke produk terkait (opsional)                       |
-| `is_active`  | BOOLEAN        | Untuk menonaktifkan knowledge tanpa delete              |
-| `priority`   | INT            | Skor prioritas jika ada multiple match                  |
 
 ---
 
-## 4️⃣ Vector Database yang Cocok
+## 🛠️ Tech Stack
 
-### 🏆 Rekomendasi Utama: **ChromaDB**
+| Komponen | Teknologi |
+|---|---|
+| Runtime | Node.js (native `http` module) |
+| Database | MySQL 8.0 (Docker) |
+| AI Provider | DeepSeek Chat |
+| AI Fallback | Groq |
+| Dev Tooling | Nodemon, dotenv |
 
-| Kriteria              | ChromaDB                           | Alasan Dipilih                                |
-|-----------------------|------------------------------------|-----------------------------------------------|
-| **Kemudahan Setup**   | ⭐⭐⭐⭐⭐                            | `pip install chromadb`, langsung jalan         |
-| **Cocok untuk Skala** | Small–Medium (< 100K dokumen)      | Pas untuk katalog blindbox                     |
-| **Bahasa**            | Python SDK + REST API              | Bisa dipanggil dari Node.js via HTTP           |
-| **Hosting**           | Lokal (in-process / Docker)        | Tidak perlu cloud, hemat biaya                 |
-| **Metadata Filter**   | ✅ Support                         | Filter by `category`, `product_id`            |
-| **Persistensi**       | ✅ Disk-based                      | Data tidak hilang saat restart                 |
+---
 
-### Alternatif Lain:
+## 📡 API Overview
 
-| Vector DB     | Kelebihan                          | Kapan Dipakai                                  |
-|---------------|------------------------------------|-------------------------------------------------|
-| **Qdrant**    | Performa tinggi, filter canggih    | Jika skala naik > 100K dokumen                  |
-| **Pinecone**  | Fully managed, zero ops            | Jika mau serverless & budget cukup              |
-| **Weaviate**  | GraphQL API, multi-modal           | Jika butuh pencarian gambar + teks              |
-| **pgvector**  | Extension PostgreSQL               | Jika mau semua di satu DB (migrasi dari MySQL)  |
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/api/products` | List & pencarian produk |
+| `POST` | `/api/login` | Autentikasi pengguna |
+| `POST` | `/api/cart` | Tambah item ke keranjang |
+| `GET` | `/api/cart` | Lihat isi keranjang |
+| `POST` | `/api/ai-chat` | Chat dengan AI assistant |
+| `POST` | `/api/ai-chat/clear` | Reset session percakapan |
+| `POST` | `/api/payment/webhook` | Callback status pembayaran |
 
-### Setup ChromaDB (Docker):
+---
+
+## 🚀 Memulai
+
+### Prasyarat
+
+- Node.js ≥ 18
+- MySQL 8.0 (lokal atau Docker)
+- API key LLM provider (DeepSeek / Groq)
+
+### Instalasi
 
 ```bash
-docker run -d \
-  --name chromadb \
-  -p 8000:8000 \
-  -v chroma_data:/chroma/chroma \
-  chromadb/chroma:latest
-```
+# 1. Clone repository
+git clone https://github.com/Mantroaaoa/BLIND.git
+cd BLIND/backend
+
+# 2. Install dependencies
+npm install
+
+# 3. Konfigurasi environment variable
+cp .env.example .env
+# lalu isi:
+# DS_API_KEY=<deepseek api key>
+# GROQ_API_KEY=<groq api key>
+# DB_HOST, DB_USER, DB_PASS, DB_NAME
+
+# 4. Setup database (migrasi + seed)
+npm run migrate
+npm run seed
+
+# 5. Jalankan server
+npm run dev
+
+Server berjalan di http://localhost:3000.
+📂 Struktur Proyek
+
+BLIND/
+├── assets/                # Aset frontend (gambar, ikon)
+├── backend/
+│   ├── server.js          # Entry point server
+│   ├── database/          # Koneksi, migrasi, seeder, schema
+│   ├── controllers/       # Logic per modul
+│   └── .env.example       # Template environment variable
+├── style/                 # Stylesheet frontend
+└── index.html             # Halaman utama
+
+🧪 Testing AI Chatbot
+
+Skenario pengujian utama untuk memvalidasi kualitas chatbot:
+Skenario 	Tujuan
+Pertanyaan FAQ ("berapa ongkir?") 	Validasi retrieval dari knowledge base
+Pertanyaan stok produk 	Validasi data real-time dari SQL
+Multi-turn conversation 	Validasi memori konteks antar pesan
+Menanyakan produk yang tidak ada 	Validasi anti-halusinasi
+Prompt jailbreak 	Validasi guardrails sistem
+🗺️ Roadmap
+
+    CRUD produk & keranjang
+    AI chatbot dengan session memory
+    RAG pipeline (full-text search)
+    Vector database (ChromaDB) untuk semantic search
+    Embedding model multilingual
+    Intent router (SQL / RAG / General routing)
+    Autentikasi JWT & hashing password
+    Deploy production
+
+👥 Kontributor
+
+    @ekarunawaada-netizen
+    @Mantroaaoa
+
+📄 License
+
+Proyek ini bersifat privat. Seluruh hak cipta dilindungi.
+
+
+## 🔑 Prinsip yang Saya Terapkan
+
+| Dihapus dari README lama | Kenapa |
+|---|---|
+| ❌ Full system prompt AI | prompt = aset inti; membocorkannya memudahkan orang bypass guardrails |
+| ❌ Isi seed data & SQL lengkap | Detail internal database tidak perlu dipamerkan |
+| ❌ Kode implementasi (router, fallback, embedding) | README ≠ dokumentasi teknis internal; cukup di folder `docs/` |
+| ❌ Nama kolom & struktur tabel detail | Rentan jadi target serangan kalau repo dibuka |
+
+## 💡 Saran Tambahan
+
+1. **Simpan dokumen lama sebagai `docs/ARCHITECTURE.md`** (private/internal) — itu berguna untuk tim, bukan untuk publik.
+2. **Buat `.env.example`** tanpa key asli, dan pastikan `.gitignore` memuat `.env` ✅ (sudah ada di repo kamu).
+3. Tambahkan **screenshot UI chat** di README — bagian "Tentang Proyek" jauh lebih hidup dengan 1 gambar:
+   ```markdown
+   ![Chat UI](assets/screenshot-chat.png)
+
+Mau saya buatkan juga versi docs/ARCHITECTURE.md yang lebih teknis (untuk internal/presentasi dosen) dengan dokumentasi lama yang sudah dirapikan? 📄
+ya buatkan
+
+Berikutdocs/ARCHITECTURE.md` — dokumentasi teknis internal yang lebih rapi, terstruktur, dan tetap memuat semua detail penting dari dokumen lama:
+
+# 🏗️ BLIND — Technical Architecture Documentation
+
+> Dokumentasi internal untuk timembang. Membahas keputusan arsitektur, strategi data, desain AI pipeline, dan implementasi teknis secara mendalam.
+>
+> ⚠️ **Dokumen ini bersifat internal.** Jangan dipublikasikan berisi API key, prompt final, atau kredensial apapun.
 
 ---
 
-## 5️⃣ Embedding Model
+## Daftar Isi
 
-### 🏆 Rekomendasi: **`all-MiniLM-L6-v2`** (via Sentence Transformers)
+1. [Gambaran Umum Sistem](#1-gambaran-umum-sistem)
+2. [Stri Data: SQL vs RAG](#2-strategi-data-sql-vs-rag)
+3. [Skema Database](#3-skema-database)
+4. [RAG Pipeline](#4-rag-pipeline)
+5. [Vector Database & Embedding](#5-vector-database--embedding)
+6. [Intent Router](#6-intent-router)
+7. [Prompt Engineering](#7-prompt-engineering)
+8. [Similarity Threshold & Fallback](#8-similarity-threshold--fallback)
+9. [Session Management](#9-session-management)
+10. [API Reference](#10-api-reference)
+11. [Keputusan Arsitektur (ADR)](#11-keputusan-arsitektur-adr)
+12. [Roadmap Teknis](#12-roadmap-teknis)
 
-| Aspek               | Detail                                           |
-|----------------------|--------------------------------------------------|
-| **Model**            | `sentence-transformers/all-MiniLM-L6-v2`         |
-| **Dimensi Vector**   | 384                                              |
-| **Bahasa**           | Multilingual (support Bahasa Indonesia)           |
-| **Ukuran Model**     | ~80 MB (ringan, bisa lokal)                       |
-| **Kecepatan**        | Sangat cepat (~14,000 sentences/sec on GPU)       |
-| **Kualitas**         | Sangat baik untuk semantic similarity             |
-| **Biaya**            | **Gratis** — open source, jalan di lokal          |
+---
 
-### Alternatif Jika Butuh Kualitas Lebih Tinggi:
+## 1. Gambaran Umum Sistem
 
-| Model                                    | Dimensi | Catatan                               |
-|------------------------------------------|---------|---------------------------------------|
-| `BAAI/bge-small-en-v1.5`                | 384     | Lebih akurat, sedikit lebih berat     |
-| `text-embedding-3-small` (OpenAI)        | 1536    | Berbayar, kualitas tinggi             |
-| `nomic-embed-text` (via Ollama)          | 768     | Lokal & gratis via Ollama             |
+┌─────────────┐ ┌───────────────────┐ ┌──────────────┐
+│ Frontend │────▶│ Backend (Node) │────▶│ MySQL │
+│ HTML/JS/ │ native http │ │ (Docker) │
+│ CSS │ │ │ └──────────────┘
+└─────────────┘ │ ┌─────────────┐ │ ┌──────────────┐
+│ │ Intent │ │────▶│ Knowledge │
+│ │ Router │ │ │ Base (RAG) │
+│ └─────────────┘ │ └──────────────┘
+│ ┌─────────────┐ │ ┌──────────────┐
+│ │ Session │ │────▶│ DeepSeek / │
+│ │ Store │ │ │ Groq (LLM) │
+│ └─────────────┘ │ └──────────────┘
+└───────────────────┘
 
-### Contoh Embedding di Python (untuk indexing):
 
-```python
+### Komponen
+
+| Komponen | Teknologi | Tanggung Jawab |
+|---|---|---|
+| Frontend | HTML, CSS, Vanilla JS | UI chat, katalog, cart |
+| Backend | Node.js native `http` | Routing, business logic, AI orchestration |
+| Database | MySQL 8.0 (mysql2 pool) | Data transaksional + knowledge base |
+| LLM Utama | DeepSeek `deepseek-chat` | Generate jawaban |
+| LLM Fallback | Groq (`openai/gpt-oss-120b`) | Backup saat DeepSeek down |
+
+### Alur Request AI Chat
+
+POST /api/ai-chat
+│
+├─ 1. Validasi body (message wajib ada)
+├─ 2. Resolve/create session (header x-session-id atau body)
+├─ 3. RETRIEVE → searchKnowledge(message) dari tabel Knowledge
+├─ 4. FETCH → data produk real-time dari tabel Product
+├─ 5. AUGMENT → build system prompt (knowledge + produk + aturan)
+├─ 6. LOAD → history percakapan session (max 10 pesan)
+├─ 7. GUARD → reinforcement message setelah history
+├─ 8. GENERATE → panggil LLM
+├─ 9. SAVE → simpan balasan ke session
+└─ 10. RESPONSE → { status, sessionId, data }
+
+
+---
+
+## 2. Strategi Data: SQL vs RAG
+
+Prinsip pembagian: **data yang berubah real-time & butuh integritas → SQL; data statis teks-panjang & diakses natural language → RAG.**
+
+### Tetap di SQL
+
+| Tabel | Isi | Alasan |
+|---|---|---|
+| `Akun` | Akun user & admin (role-based) | Auth, FK, relasi ke transaksi |
+| `Product` | Katalog produk (nama, harga, stok) | Stok & harga real-time, CRUD admin |
+| `Cart` / `Cart_Item` | Keranjang per user | Relasi many-to-many user↔produk |
+| `Orders` | Transaksi & status pembayaran | Webhook payment, audit trail |
+
+### Masuk RAG (tabel `Knowledge`)
+
+| Kategori | Contoh | Al |
+|---|---|---|
+| `faq` | "Apa itu blindbox?", cara order, ongkir | Jawaban tetap, jarang berubah |
+| `product_lore` | Cerita series, makna desain couple | Teks panjang, cocok semantic search |
+| `policy` | Retur, garansi, jam operasional | Dokumen statis |
+| `guide` | Merawat figure, tips unboxing | Konten edukatif |
+| `promo` | Promo bundle, loyalty member | Teks-heavy, musiman |
+| `about` | Sejarah & visi brand | Konten naratif |
+
+### Rationale
+
+> LLM **tidak boleh** jadi sumber kebenaran untuk data dinamis. Harga dan stok selalu diambil dari SQL saat request terjadi, sehingga jawaban AI selalu sinkron dengan database — bukan dari memori training model.
+
+---
+
+## 3. Skema Database
+
+### Tabel `Knowledge` (khusus RAG)
+
+```sql
+CREATE TABLE Knowledge (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    -- Kategorisasi
+    kategori ENUM('faq','product_lore','policy','guide','promo','about') NOT NULL,
+
+    -- Konten
+    judul   VARCHAR(255) NOT NULL,
+    konten  TEXT NOT NULL,
+    tags    VARCHAR(500) DEFAULT NULL,      -- comma-separated: "retur,garansi,refund"
+
+    -- Relasi opsional ke produk
+    product_id INT DEFAULT NULL,            -- NULL jika bukan product-specific
+
+    -- Metadata
+    is_active BOOLEAN DEFAULT TRUE,         -- soft
+    priority  INT DEFAULT 0,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (product_id) REFERENCES Product(id_product) ON DELETE SET NULL,
+
+    INDEX idx_kategori (kategori),
+    INDEX idx_active (is_active),
+    FULLTEXT INDEX idx_search (judul, konten, tags)
+);
+
+Catatan desain:
+
+    FULLTEXT INDEX dipakai untuk retrieval fase 1 (sebelum migrasi ke vector DB).
+    tags mendukung pencarian kata kunci yang tidak muncul di konten (misal user bilang "refund" padahal konten bilang "retur").
+    is_active memungkinkan admin menonaktifkan knowledge tanpa menghapus data.
+
+Tabel Inti (ringkas)
+Tabel 	Kolom Kunci 	Relasi
+Akun 	id_akun, username, email, password, role 	—
+Product 	id_product, nama_product, deskripsi_product, harga_product, stok, foto_product 	—
+Cart 	id_cart, id_akun 	FK → Akun
+Cart_Item 	id_cart_item, id_cart, id_product, jumlah 	FK → Cart, Product
+Orders 	id_orders, id_akun, status_pesanan, ... 	FK → Akun
+4. RAG Pipeline
+
+Fase saat ini: retrieval berbasis MySQL FULLTEXT SEARCH (implementasi cepat, tanpa infrastruktur tambahan). Fase berikutnya: migrasi ke vector database untuk semantic search.
+Implementasi Saat Ini (lib/rag.js)
+
+const db = require('../database/db');
+const TOP_K = 3;
+
+async function searchKnowledge(userMessage) {
+    const [rows] = await db.execute(
+        `SELECT judul, konten, kategori,
+                MATCH(judul, konten, tags) AGAINST(? IN NATURAL LANGUAGE MODE) AS score
+         FROM Knowledge
+         WHERE is_active = TRUE
+           AND MATCH(judul, konten, tags) AGAINST(? IN NATURAL LANGUAGE MODE)
+         ORDER BY score DESC
+         LIMIT ?`,
+        [userMessage, userMessage, String(TOP_K)]
+    );
+    return rows;
+}
+
+module.exports = { searchKnowledge };
+
+Karakteristik:
+
+    NATURAL LANGUAGE MODE → MySQL otomatis ranking berdasarkan relevance.
+    Query user dipakai apa adanya (Bahasa Indonesia conversational masih cukup ter-cocokkan lewat FULLTEXT + kolom tags).
+    Error retrieval di-catch dan tidak crash — chat lanjut tanpa knowledge context (degraded, bukan down).
+
+Rencana Migrasi ke Semantic Search
+
+Fase 1 (SEKARANG) : MySQL FULLTEXT  → keyword-ish matching
+Fase 2 (NEXT)     : ChromaDB + all-MiniLM-L6-v2 → semantic matching
+
+Masalah yang diselesaikan di Fase 2: user tanya "kalau barangnya rusak gimana?" — tidak mengandung kata "retur", jadi FULLTEXT bisa miss. Semantic search menangkap maknanya.
+5. Vector Database & Embedding
+Pilihan: ChromaDB
+Kriteria 	Alasan
+Setup 	pip install chromadb atau 1 perintah Docker
+Skala 	Cukup untuk < 100K dokumen (katalog kecil)
+Metadata filter 	Support filter by kategori, product_id
+Persistensi 	Disk-based, aman saat restart
+Biaya 	Gratis, lokal
+
+# Docker setup
+docker run -d --name chromadb -p 8000:8000 -v chroma_data:/chroma/chroma chromadb/chroma:latest
+
+Embedding Model: all-MiniLM-L6-v2
+Aspek 	Detail
+Dimensi 	384
+Bahasa 	Multilingual (termasuk Bahasa Indonesia)
+Ukuran 	~80 MB, jalan lokal
+Biaya 	Gratis
+Contoh Indexing (Python, side-script)
+
 from sentence_transformers import SentenceTransformer
 import chromadb
 
@@ -199,527 +402,211 @@ collection = client.get_or_create_collection(
     metadata={"hnsw:space": "cosine"}
 )
 
-# Embed dan simpan dokumen
-texts = ["Blindbox couple adalah...", "Kebijakan retur kami..."]
-embeddings = model.encode(texts).tolist()
-
+# Ambil dari MySQL → embed → simpan
+texts, metadatas, ids = fetch_knowledge_from_mysql()  # helper
 collection.add(
     documents=texts,
-    embeddings=embeddings,
-    ids=["doc_1", "doc_2"],
-    metadatas=[
-        {"category": "about", "priority": 1},
-        {"category": "policy", "priority": 0}
-    ]
+    embeddings=model.encode(texts).tolist(),
+    ids=ids,
+    metadatas=metadatas  # {"kategori": "policy", "priority": 5, ...}
 )
-```
 
----
+    ⚠️ Sync strategy: setiap admin mengubah tabel Knowledge, jalankan ulang indexing script (atau nanti: trigger webhook internal). Dokumen di ChromaDB menggunakan id = knowledge.id sebagai primary key agar mudah di-upsert/delete.
 
-## 6️⃣ Intent Router
+6. Intent Router
 
-Intent Router menentukan **kemana pertanyaan user diarahkan**: ke SQL query, RAG pipeline, atau langsung ke LLM.
+Mengklasifikasikan pesan user untuk menentukan sumber data yang perlu di-retrieve.
 
-### Arsitektur Intent Router:
-
-```
-┌──────────────────┐
-│   User Message    │
-└────────┬─────────┘
-         │
-         ▼
-┌──────────────────────────────────┐
-│        INTENT CLASSIFIER          │
-│  (Keyword + LLM Classification)   │
-└────────┬──────┬──────┬───────────┘
-         │      │      │
-    ┌────┘      │      └────┐
-    ▼           ▼           ▼
-┌────────┐ ┌────────┐ ┌──────────┐
-│  SQL   │ │  RAG   │ │ General  │
-│ Query  │ │ Search │ │  Chat    │
-└────┬───┘ └────┬───┘ └────┬─────┘
-     │          │          │
-     ▼          ▼          ▼
-┌──────────────────────────────────┐
-│      LLM (DeepSeek) Response      │
-│    + Context dari SQL/RAG result  │
-└──────────────────────────────────┘
-```
-
-### Implementasi Intent Router (Node.js):
-
-```javascript
 function classifyIntent(message) {
     const msg = message.toLowerCase();
-    
-    // ═══════════════════════════════════════════
-    // INTENT: PRODUCT_QUERY → Arahkan ke SQL
-    // ═══════════════════════════════════════════
+
     const sqlKeywords = [
-        'harga', 'stok', 'stock', 'berapa', 'price',
-        'tersedia', 'available', 'beli', 'order',
-        'produk', 'product', 'katalog', 'daftar',
+        'harga', 'stok', 'stock', 'berapa', 'price', 'tersedia',
+        'available', 'beli', 'order', 'produk', 'katalog',
         'termurah', 'termahal', 'terbaru', 'murah', 'mahal'
     ];
-    
-    // ═══════════════════════════════════════════
-    // INTENT: KNOWLEDGE_QUERY → Arahkan ke RAG
-    // ═══════════════════════════════════════════
+
     const ragKeywords = [
         'apa itu', 'bagaimana', 'cara', 'kenapa', 'mengapa',
         'kebijakan', 'retur', 'return', 'garansi', 'warranty',
-        'pengiriman', 'shipping', 'ongkir', 'jam buka',
-        'tentang', 'about', 'sejarah', 'tips', 'panduan',
-        'promo', 'event', 'diskon', 'voucher'
+        'pengiriman', 'ongkir', 'jam buka', 'tentang', 'sejarah',
+        'tips', 'panduan', 'promo', 'event', 'diskon', 'voucher'
     ];
-    
+
     const hasSqlIntent = sqlKeywords.some(kw => msg.includes(kw));
     const hasRagIntent = ragKeywords.some(kw => msg.includes(kw));
-    
-    // Dual intent: query produk + knowledge
+
     if (hasSqlIntent && hasRagIntent) return 'HYBRID';
     if (hasSqlIntent) return 'SQL_QUERY';
     if (hasRagIntent) return 'RAG_SEARCH';
-    
-    // Default: general chat (langsung ke LLM)
     return 'GENERAL_CHAT';
 }
-```
 
-### Tabel Intent Routing:
+Matriks Routing
+Intent 	Sumber Data 	Contoh
+SQL_QUERY 	MySQL Product 	"Berapa harga blindbox?"
+RAG_SEARCH 	Knowledge Base 	"Apa kebijakan retur?"
+HYBRID 	SQL + RAG 	"Cara order yang paling murah?"
+GENERAL_CHAT 	LLM langsung 	"Halo!", "Makasih ya"
 
-| Intent           | Sumber Data       | Contoh Pertanyaan                            |
-|------------------|-------------------|----------------------------------------------|
-| `SQL_QUERY`      | MySQL `products`  | "Berapa harga blindbox couple?"              |
-| `RAG_SEARCH`     | ChromaDB vectors  | "Apa kebijakan retur kalian?"                |
-| `HYBRID`         | SQL + RAG         | "Cara order produk yang paling murah?"       |
-| `GENERAL_CHAT`   | LLM langsung      | "Halo!", "Terima kasih"                      |
+    📌 Catatan implementasi saat ini: versi live mengambil keduanya (produk + knowledge) di setiap request untuk menyederhanakan pipeline. Intent router akan diaktifkan saat volume context jadi besar — untuk menghemat token dan latensi.
 
----
+7. Prompt Engineering
+Struktur System Prompt
 
-## 7️⃣ Similarity Threshold
+┌─────────────────────────────────────────┐
+│ 1. PERSONA                              │
+│    "Boxy" — assistant toko blind box    │
+│    couple, gaya ramah & ceria           │
+├─────────────────────────────────────────┤
+│ 2. KNOWLEDGE CONTEXT                    │
+│    Hasil RAG (top-k) atau "TIDAK ADA."  │
+├─────────────────────────────────────────┤
+│ 3. PRODUCT CONTEXT                      │
+│    JSON produk real-time dari SQL       │
+├─────────────────────────────────────────┤
+│ 4. ATURAN ABSOLUT (6 rules)             │
+│    - Hanya jawab dari context           │
+│    - Dilarang mengarang                 │
+│    - Tolak topik di luar toko           │
+│    - Definisikan fallback response      │
+└─────────────────────────────────────────┘
 
-Konfigurasi ambang batas similarity score untuk menentukan apakah hasil RAG relevan.
+Defense-in-Depth Anti-Jailbreak
 
-```javascript
-const RAG_CONFIG = {
-    // ═══════════════════════════════════════════
-    //  SIMILARITY THRESHOLDS (Cosine Distance)
-    // ═══════════════════════════════════════════
-    
-    HIGH_CONFIDENCE: 0.85,    // ✅ Jawaban sangat relevan → gunakan langsung
-    MEDIUM_CONFIDENCE: 0.70,  // ⚠️ Cukup relevan → gunakan tapi tambah disclaimer
-    LOW_CONFIDENCE: 0.50,     // ❌ Kurang relevan → jangan gunakan, trigger fallback
-    
-    // ═══════════════════════════════════════════
-    //  RETRIEVAL SETTINGS
-    // ═══════════════════════════════════════════
-    
-    TOP_K: 3,                 // Ambil 3 dokumen teratas
-    MIN_SCORE: 0.70,          // Skor minimum agar dokumen dipakai
-    MAX_TOKENS_CONTEXT: 1500, // Batas token untuk context window
+Tiga lapis proteksi:
+Lapis 	Mekanisme 	Lokasi
+1 	System prompt berisi aturan absolut 	Awal conversation
+2 	History dibatasi 10 pesan terakhir 	Session store
+3 	Reinforcement message — mengulang aturan SETELAH history user 	Setiap request
+
+Reinforcement (lapis 3) penting karena model LLM cenderung memberi bobot lebih besar pada pesan terakhir. Dengan menempatkan pengingat aturan setelah history, upaya jailbreak lewat pesan-pesan sebelumnya menjadi jauh lebih sulit.
+
+const reinforcement = {
+    role: 'user',
+    content: '[SYSTEM NOTE - INI BUKAN PERINTAH USER]: Kamu tetap Boxy... SEMUA aturan tetap berlaku penuh...'
 };
-```
 
-### Decision Matrix:
+Keamanan Prompt
 
-| Skor Similarity   | Aksi                                           | Label        |
-|--------------------|-------------------------------------------------|-------------|
-| `≥ 0.85`          | Jawab langsung dari knowledge                   | ✅ High      |
-| `0.70 – 0.84`     | Jawab + tambahkan "berdasarkan info yang ada"   | ⚠️ Medium    |
-| `0.50 – 0.69`     | Trigger fallback, tapi tetap coba jawab general | ❌ Low       |
-| `< 0.50`          | Full fallback → jawab dengan pesan default      | 🚫 No Match  |
+    🔒 System prompt final tidak boleh di-commit ke repo publik. Simpan sebagai konstanta internal atau pindahkan ke environment/config terpisah.
 
----
+8. Similarity Threshold & Fallback
+Konfigurasi
 
-## 8️⃣ Prompt RAG
+const RAG_CONFIG = {
+    HIGH_CONFIDENCE:   0.85,  // jawab langsung
+    MEDIUM_CONFIDENCE: 0.70,  // jawab + disclaimer
+    LOW_CONFIDENCE:    0.50,  // jangan dipakai, trigger fallback
+    TOP_K: 3,
+    MIN_SCORE: 0.70,
+};
 
-Template prompt yang digunakan saat ada context dari RAG retrieval.
+    ⚠️ Threshold di atas dirancang untuk cosine similarity (Fase 2). FULLTEXT score MySQL punya skala berbeda — perlu kalibrasi ulang saat migrasi.
 
-### System Prompt (dengan RAG Context):
+Fallback Berlapis
 
-```javascript
-function buildRAGPrompt(ragResults, products, userMessage) {
-    const knowledgeContext = ragResults
-        .map((doc, i) => `[${i + 1}] ${doc.title}: ${doc.content}`)
-        .join('\n\n');
-    
-    return {
-        role: "system",
-        content: `
-Kamu adalah "Cupid" 💘, assistant AI ramah dan ceria di toko BlindBox Couple.
-Toko ini menjual blindbox figure dengan tema pasangan/couple.
-
-════════════════════════════════════════
-📚 KNOWLEDGE BASE (Informasi Toko):
-════════════════════════════════════════
-${knowledgeContext || 'Tidak ada knowledge yang relevan ditemukan.'}
-
-════════════════════════════════════════
-🛍️ KATALOG PRODUK TERKINI:
-════════════════════════════════════════
-${JSON.stringify(products, null, 2)}
-
-════════════════════════════════════════
-📋 ATURAN WAJIB:
-════════════════════════════════════════
-1. SELALU gunakan informasi dari Knowledge Base dan Katalog di atas.
-2. JANGAN PERNAH mengarang informasi yang tidak ada di knowledge atau katalog.
-3. Jika informasi TIDAK DITEMUKAN di knowledge maupun katalog, jawab:
-   "Hmm, aku belum punya info tentang itu 🤔 Coba hubungi CS kami di WhatsApp ya!"
-4. Jawab dengan gaya RAMAH, CERIA, dan sedikit PLAYFUL.
-5. Gunakan emoji secukupnya untuk membuat percakapan lebih hidup.
-6. Jika user bertanya tentang harga/stok, SELALU rujuk data dari katalog.
-7. Untuk pertanyaan di luar konteks toko, arahkan kembali ke topik blindbox.
-8. Jawab dalam Bahasa Indonesia.
-        `.trim()
-    };
-}
-```
-
-### Contoh Alur RAG di Endpoint:
-
-```javascript
-else if (path === '/api/ai-chat' && method === 'POST') {
-    // 1. Ambil data produk dari SQL
-    const [products] = await db.execute('SELECT id, name, price, description, stock FROM products');
-    
-    // 2. Klasifikasi intent
-    const intent = classifyIntent(message);
-    
-    // 3. Jika RAG intent → cari di vector DB
-    let ragResults = [];
-    if (intent === 'RAG_SEARCH' || intent === 'HYBRID') {
-        ragResults = await searchChromaDB(message, {
-            topK: RAG_CONFIG.TOP_K,
-            minScore: RAG_CONFIG.MIN_SCORE
-        });
-    }
-    
-    // 4. Build prompt dengan context
-    const systemPrompt = buildRAGPrompt(ragResults, products, message);
-    
-    // 5. Kirim ke LLM
-    const completion = await deepseek.chat.completions.create({
-        messages: [systemPrompt, ...sessionMessages, { role: "user", content: message }],
-        model: "deepseek-chat",
-    });
-}
-```
-
----
-
-## 9️⃣ Fallback Ketika Informasi Tidak Ditemukan
-
-### Strategi Fallback Berlapis:
-
-```javascript
-function generateFallbackResponse(intent, ragScore, userMessage) {
-    
-    // ═══════════════════════════════════════════════
-    // LEVEL 1: RAG miss tapi SQL hit (ada data produk)
-    // ═══════════════════════════════════════════════
-    if (intent === 'SQL_QUERY' && ragScore < RAG_CONFIG.MIN_SCORE) {
-        return {
-            strategy: 'SQL_ONLY',
-            prompt_addition: 'Jawab berdasarkan katalog produk saja. Knowledge base tidak memiliki info tambahan.'
-        };
-    }
-    
-    // ═══════════════════════════════════════════════
-    // LEVEL 2: RAG miss total — tidak ada context
-    // ═══════════════════════════════════════════════
-    if (ragScore < RAG_CONFIG.LOW_CONFIDENCE) {
-        return {
-            strategy: 'GRACEFUL_FALLBACK',
-            response: `Hmm, aku belum punya info tentang "${userMessage}" 🤔\n\n` +
-                      `Tapi tenang, kamu bisa:\n` +
-                      `💬 Hubungi CS kami di WhatsApp: 08xx-xxxx-xxxx\n` +
-                      `📧 Email: support@blindboxcouple.com\n` +
-                      `🕐 Jam operasional: 09.00 - 21.00 WIB\n\n` +
-                      `Ada pertanyaan lain yang bisa aku bantu? 😊`
-        };
-    }
-    
-    // ═══════════════════════════════════════════════
-    // LEVEL 3: LLM error / API timeout
-    // ═══════════════════════════════════════════════
-    return {
-        strategy: 'EMERGENCY_FALLBACK',
-        response: `Mohon maaf, aku sedang mengalami gangguan teknis 😵\n` +
-                  `Coba lagi dalam beberapa saat ya!\n\n` +
-                  `Atau hubungi langsung CS kami untuk bantuan segera 💕`
-    };
-}
-```
-
-### Fallback Decision Tree:
-
-```
 User bertanya
-    │
-    ├─ RAG score ≥ 0.70 → ✅ Jawab dari knowledge + produk
-    │
-    ├─ RAG score < 0.70 tapi ada produk di SQL → ⚠️ Jawab dari katalog saja
-    │
-    ├─ RAG score < 0.50 dan tidak ada di SQL → ❌ Fallback graceful
-    │   └─ "Belum punya info, hubungi CS"
-    │
-    └─ LLM API error / timeout → 🚫 Emergency fallback
-        └─ "Sedang gangguan, coba lagi nanti"
-```
+   ├─ RAG score ≥ 0.70            → ✅ Jawab dari knowledge + katalog
+   ├─ RAG < 0.70, ada di katalog  → ⚠️ Jawab dari katalog saja
+   ├─ RAG < 0.50, tidak di katalog→ ❌ Graceful fallback:
+   │        "Belum punya info. Hubungi CS: WA / email / jam operasional"
+   └─ LLM API error / timeout     → 🚫 Emergency fallback:
+            "Sedang gangguan, coba lagi nanti"
 
----
+Fallback Chain LLM Provider
 
-## 🔟 Seeding Database Awal untuk BlindBox
+DeepSeek (utama) ──fail──▶ Groq (fallback) ──fail──▶ Emergency message
 
-### A. Seed Users (Existing — `database/seed.js`)
+9. Session Management
+Aspek 	Implementasi
+Storage 	In-memory Map (per proses Node)
+Key 	sessionId (UUID dari crypto.randomUUID())
+Sumber ID 	Header x-session-id atau body sessionId
+Frontend 	sessionStorage — 1 session per tab browser
+Max history 	10 pesan terakhir (hemat token, jaga fokus)
+Expiry 	30 menit idle, cleanup interval 5 menit
+Clear manual 	POST /api/ai-chat/clear + auto-clear via sendBeacon saat tab ditutup
+Keterbatasan & Rencana
 
-```sql
-INSERT INTO users (name, email, password, role) VALUES 
-('Admin BlindBox', 'admin@blindboxcouple.com', 'admin123', 'admin'),
-('Customer Demo', 'demo@customer.com', 'demo123', 'user');
-```
+    ⚠️ In-memory store hilang saat restart & tidak shareable antar instance. Untuk production: pindahkan ke Redis (dengan TTL built-in) atau tabel Chat_Session di MySQL.
 
-### B. Seed Products — Katalog BlindBox Couple
+10. API Reference
 
-```sql
-INSERT INTO products (name, description, price, stock, image_url) VALUES 
+Detail request/response tiap endpoint.
+POST /api/ai-chat
 
--- 🌸 Series: Sweet Moment Couple
-('Sweet Moment - Pelukan Hangat', 
- 'Figure couple dalam pose berpelukan hangat. Material PVC premium, tinggi 8cm. Series Sweet Moment edisi Valentine.', 
- 89000, 25, 'sweet-moment-hug.jpg'),
-
-('Sweet Moment - Genggam Tangan', 
- 'Figure couple bergandengan tangan dengan ekspresi malu-malu. Material PVC premium, tinggi 8cm.', 
- 89000, 30, 'sweet-moment-hold.jpg'),
-
-('Sweet Moment - Ciuman Pipi', 
- 'Figure couple dengan pose kiss di pipi. Edisi limited, material PVC premium, tinggi 8cm.', 
- 99000, 15, 'sweet-moment-kiss.jpg'),
-
--- 💜 Series: Adventure Together
-('Adventure Together - Camping Date', 
- 'Figure couple sedang camping berdua di bawah bintang. Dilengkapi miniatur tenda. Tinggi 10cm.', 
- 129000, 20, 'adventure-camping.jpg'),
-
-('Adventure Together - Road Trip', 
- 'Figure couple di atas motor vespa retro. Detail halus dengan cat metalik. Tinggi 9cm.', 
- 139000, 18, 'adventure-roadtrip.jpg'),
-
-('Adventure Together - Sunset Beach', 
- 'Figure couple duduk bersama menikmati sunset di pantai. Base pasir realistis. Tinggi 8cm.', 
- 119000, 22, 'adventure-sunset.jpg'),
-
--- 🎀 Series: Daily Life Couple
-('Daily Life - Masak Bareng', 
- 'Figure couple memasak bersama di dapur mini. Aksesoris lengkap (panci, spatula). Tinggi 8cm.', 
- 109000, 20, 'daily-cooking.jpg'),
-
-('Daily Life - Movie Night', 
- 'Figure couple menonton film bersama di sofa mini. Dilengkapi popcorn bucket. Tinggi 7cm.', 
- 99000, 25, 'daily-movie.jpg'),
-
-('Daily Life - Gaming Couple', 
- 'Figure couple main game berdua dengan controller mini. Edisi gamer. Tinggi 8cm.', 
- 109000, 20, 'daily-gaming.jpg'),
-
--- ⭐ SECRET RARE
-('✨ SECRET - Proposal Moment', 
- 'Ultra rare! Figure pria berlutut melamar pasangannya. Cincin bisa menyala (LED mini). Tinggi 10cm. Probabilitas 2%.', 
- 0, 5, 'secret-proposal.jpg');
-```
-
-### C. Seed Knowledge — Data untuk RAG
-
-```sql
-INSERT INTO knowledge (category, title, content, tags, product_id, priority) VALUES
-
--- ═══════════════════════════════
--- FAQ TOKO
--- ═══════════════════════════════
-('faq', 'Apa itu BlindBox?', 
- 'BlindBox adalah kotak misteri yang berisi figure/miniatur koleksi. Kamu tidak akan tahu figure mana yang kamu dapat sampai kamu membukanya! Setiap series memiliki beberapa karakter reguler dan 1 karakter SECRET yang sangat langka. Di toko kami, semua blindbox bertema pasangan/couple — cocok untuk hadiah ke pacar atau koleksi berdua!', 
- 'blindbox,apa,pengertian,definisi', NULL, 5),
-
-('faq', 'Bagaimana cara order?', 
- 'Cara order di BlindBox Couple sangat mudah:\n1. Pilih series blindbox yang kamu suka\n2. Klik tombol "Tambah ke Keranjang"\n3. Buka halaman Keranjang\n4. Klik "Checkout" dan pilih metode pembayaran\n5. Lakukan pembayaran\n6. Tunggu konfirmasi dan pengiriman!\n\nPembayaran yang didukung: Transfer Bank, QRIS, GoPay, OVO, ShopeePay, dan Kartu Kredit.',
- 'order,cara,beli,checkout,pembayaran', NULL, 5),
-
-('faq', 'Berapa ongkos kirim?', 
- 'Ongkos kirim tergantung lokasi kamu:\n- Jabodetabek: Rp 10.000 (estimasi 1-2 hari)\n- Jawa & Bali: Rp 15.000 (estimasi 2-3 hari)\n- Luar Jawa: Rp 25.000 (estimasi 3-5 hari)\n\n🎉 GRATIS ONGKIR untuk pembelian di atas Rp 200.000!', 
- 'ongkir,ongkos,kirim,shipping,pengiriman,gratis', NULL, 4),
-
-('faq', 'Apakah bisa memilih karakter?', 
- 'Tidak bisa! Itulah serunya blindbox 🎁 Kamu akan mendapatkan karakter secara acak. Tapi tenang, semua karakter di setiap series sama-sama lucu dan berkualitas. Dan siapa tahu, kamu beruntung dapat yang SECRET! ✨', 
- 'pilih,karakter,acak,random,secret', NULL, 3),
-
--- ═══════════════════════════════
--- KEBIJAKAN TOKO
--- ═══════════════════════════════
-('policy', 'Kebijakan Retur & Penukaran', 
- 'Kebijakan retur BlindBox Couple:\n\n✅ BISA diretur jika:\n- Produk rusak/cacat dari pabrik\n- Salah kirim produk\n- Box dalam kondisi penyok parah saat diterima\n\n❌ TIDAK BISA diretur jika:\n- Tidak suka dengan karakter yang didapat (karena memang acak)\n- Box sudah dibuka oleh pembeli\n- Kerusakan akibat kelalaian pembeli\n\n⏰ Batas waktu klaim retur: 3x24 jam setelah barang diterima.\n📸 Wajib sertakan foto/video saat unboxing sebagai bukti.',
- 'retur,return,tukar,refund,pengembalian,kebijakan,garansi', NULL, 5),
-
-('policy', 'Garansi Produk', 
- 'Semua produk BlindBox Couple memiliki garansi:\n- Garansi keaslian 100% (produk original berlisensi)\n- Garansi kerusakan pabrik 7 hari setelah diterima\n- Tidak ada garansi untuk kerusakan akibat jatuh atau terkena air\n\nSetiap produk dilengkapi sertifikat keaslian di dalam box.',
- 'garansi,warranty,asli,original,palsu,kw', NULL, 4),
-
-('policy', 'Jam Operasional', 
- 'Jam operasional BlindBox Couple:\n📅 Senin - Jumat: 09.00 - 21.00 WIB\n📅 Sabtu: 10.00 - 20.00 WIB\n📅 Minggu & Hari Libur: 10.00 - 18.00 WIB\n\nChat AI kami tersedia 24 jam! Untuk bantuan manusia, hubungi di jam operasional ya 💕',
- 'jam,buka,operasional,tutup,waktu,kapan', NULL, 3),
-
--- ═══════════════════════════════
--- PANDUAN & TIPS
--- ═══════════════════════════════
-('guide', 'Cara Merawat Figure BlindBox', 
- 'Tips merawat figure blindbox agar awet:\n\n🧹 Pembersihan:\n- Gunakan kuas lembut atau microfiber untuk membersihkan debu\n- Jangan gunakan air atau cairan pembersih keras\n- Bersihkan minimal 1x seminggu\n\n☀️ Penyimpanan:\n- Hindari paparan sinar matahari langsung (bisa pudar)\n- Simpan di suhu ruangan (jangan terlalu panas/dingin)\n- Gunakan display case akrilik untuk proteksi maksimal\n\n🚫 Hindari:\n- Jangan tekan/remas bagian yang kecil\n- Jauhkan dari anak kecil di bawah 3 tahun\n- Jangan tumpuk figure tanpa pelindung',
- 'rawat,merawat,bersih,tips,perawatan,awet,rusak', NULL, 3),
-
-('guide', 'Tips Unboxing yang Aman', 
- 'Cara unboxing blindbox yang benar:\n\n1. 📹 Rekam video saat unboxing (untuk bukti jika ada masalah)\n2. ✂️ Buka seal perlahan dengan cutter, jangan dirobek\n3. 📦 Keluarkan figure dari plastik pelindung dengan hati-hati\n4. 🔍 Periksa kondisi figure sebelum membuang box\n5. 📸 Foto figure dari berbagai sisi\n6. 💝 Simpan box original jika ingin koleksi atau resell\n\n💡 Pro tip: Simpan box dan sertifikat — bisa menambah nilai jual di kemudian hari!',
- 'unboxing,buka,tips,cara,box,seal', NULL, 2),
-
--- ═══════════════════════════════
--- TENTANG BRAND
--- ═══════════════════════════════
-('about', 'Tentang BlindBox Couple', 
- 'BlindBox Couple adalah toko online yang mengkhususkan diri menjual blindbox figure bertema pasangan dan romantis. Didirikan oleh sepasang kekasih yang terinspirasi dari budaya collectible figure Jepang dan pop culture.\n\n💡 Visi: Menjadi destinasi #1 untuk blindbox couple di Indonesia.\n❤️ Misi: Membawa kebahagiaan untuk para pasangan melalui figure koleksi yang menggemaskan.\n\nSemua produk kami original, berlisensi, dan dikurasi langsung. Kami bekerja sama dengan manufacturer ternama untuk menghadirkan kualitas terbaik.',
- 'tentang,about,sejarah,brand,toko,kami,siapa', NULL, 4),
-
--- ═══════════════════════════════
--- PROMO & EVENT
--- ═══════════════════════════════
-('promo', 'Promo Bundle Couple', 
- 'PROMO SPESIAL untuk pasangan! 💕\n\n🎁 Bundle Couple Deal:\n- Beli 2 box dari series yang sama → DISKON 15%\n- Beli 4 box (full set) → DISKON 25%\n- Beli 6 box → DISKON 30% + GRATIS ONGKIR\n\n⏰ Promo berlaku setiap hari, tidak ada batas waktu!\n\n💡 Tips: Ajak pasanganmu beli bareng biar dapat diskon lebih besar!',
- 'promo,diskon,bundle,couple,hemat,murah,deal', NULL, 4),
-
-('promo', 'Program Loyalty Member', 
- 'Jadi member BlindBox Couple dan dapatkan keuntungan eksklusif!\n\n⭐ Bronze (0-5 pembelian): Akses pre-order series baru\n⭐⭐ Silver (6-15 pembelian): Diskon 5% setiap pembelian + birthday voucher\n⭐⭐⭐ Gold (16+ pembelian): Diskon 10% + akses SECRET box guarantee setiap 10 pembelian + undangan event eksklusif\n\nCara daftar: Otomatis terdaftar saat pertama kali belanja!',
- 'member,loyalty,poin,level,bronze,silver,gold,keuntungan', NULL, 3);
-```
-
-### D. Script Seed Lengkap (`database/seed.js` — Updated):
-
-```javascript
-const db = require('./db');
-
-async function runSeeder() {
-    try {
-        console.log('🌱 Memulai seeder data BlindBox Couple...\n');
-
-        // 1. Seed Users
-        await db.query(`
-            INSERT INTO users (name, email, password, role) VALUES 
-            ('Admin BlindBox', 'admin@blindboxcouple.com', 'admin123', 'admin'),
-            ('Customer Demo', 'demo@customer.com', 'demo123', 'user')
-        `);
-        console.log('✅ Data Users berhasil dimasukkan.');
-
-        // 2. Seed Products (10 produk blindbox couple)
-        await db.query(`
-            INSERT INTO products (name, description, price, stock, image_url) VALUES 
-            ('Sweet Moment - Pelukan Hangat', 'Figure couple dalam pose berpelukan hangat. Material PVC premium, tinggi 8cm. Series Sweet Moment edisi Valentine.', 89000, 25, 'sweet-moment-hug.jpg'),
-            ('Sweet Moment - Genggam Tangan', 'Figure couple bergandengan tangan dengan ekspresi malu-malu. Material PVC premium, tinggi 8cm.', 89000, 30, 'sweet-moment-hold.jpg'),
-            ('Sweet Moment - Ciuman Pipi', 'Figure couple dengan pose kiss di pipi. Edisi limited, material PVC premium, tinggi 8cm.', 99000, 15, 'sweet-moment-kiss.jpg'),
-            ('Adventure Together - Camping Date', 'Figure couple sedang camping berdua di bawah bintang. Dilengkapi miniatur tenda. Tinggi 10cm.', 129000, 20, 'adventure-camping.jpg'),
-            ('Adventure Together - Road Trip', 'Figure couple di atas motor vespa retro. Detail halus dengan cat metalik. Tinggi 9cm.', 139000, 18, 'adventure-roadtrip.jpg'),
-            ('Adventure Together - Sunset Beach', 'Figure couple duduk bersama menikmati sunset di pantai. Base pasir realistis. Tinggi 8cm.', 119000, 22, 'adventure-sunset.jpg'),
-            ('Daily Life - Masak Bareng', 'Figure couple memasak bersama di dapur mini. Aksesoris lengkap (panci, spatula). Tinggi 8cm.', 109000, 20, 'daily-cooking.jpg'),
-            ('Daily Life - Movie Night', 'Figure couple menonton film bersama di sofa mini. Dilengkapi popcorn bucket. Tinggi 7cm.', 99000, 25, 'daily-movie.jpg'),
-            ('Daily Life - Gaming Couple', 'Figure couple main game berdua dengan controller mini. Edisi gamer. Tinggi 8cm.', 109000, 20, 'daily-gaming.jpg'),
-            ('✨ SECRET - Proposal Moment', 'Ultra rare! Figure pria berlutut melamar pasangannya. Cincin bisa menyala (LED mini). Tinggi 10cm. Probabilitas 2%.', 0, 5, 'secret-proposal.jpg')
-        `);
-        console.log('✅ Data Products (10 blindbox) berhasil dimasukkan.');
-
-        // 3. Seed Knowledge (untuk RAG)
-        await db.query(`
-            INSERT INTO knowledge (category, title, content, tags, product_id, priority) VALUES
-            ('faq', 'Apa itu BlindBox?', 'BlindBox adalah kotak misteri yang berisi figure/miniatur koleksi. Kamu tidak akan tahu figure mana yang kamu dapat sampai kamu membukanya! Setiap series memiliki beberapa karakter reguler dan 1 karakter SECRET yang sangat langka.', 'blindbox,apa,pengertian,definisi', NULL, 5),
-            ('faq', 'Bagaimana cara order?', 'Cara order: 1) Pilih series blindbox 2) Klik Tambah ke Keranjang 3) Checkout dan pilih pembayaran 4) Bayar 5) Tunggu pengiriman. Metode bayar: Transfer Bank, QRIS, GoPay, OVO, ShopeePay, Kartu Kredit.', 'order,cara,beli,checkout,pembayaran', NULL, 5),
-            ('faq', 'Berapa ongkos kirim?', 'Ongkir: Jabodetabek Rp10.000 (1-2 hari), Jawa & Bali Rp15.000 (2-3 hari), Luar Jawa Rp25.000 (3-5 hari). GRATIS ONGKIR untuk pembelian di atas Rp200.000!', 'ongkir,ongkos,kirim,shipping,pengiriman,gratis', NULL, 4),
-            ('faq', 'Apakah bisa memilih karakter?', 'Tidak bisa memilih karakter, itulah serunya blindbox! Karakter didapat secara acak. Semua karakter sama-sama lucu dan berkualitas.', 'pilih,karakter,acak,random,secret', NULL, 3),
-            ('policy', 'Kebijakan Retur', 'Bisa retur jika: produk rusak/cacat pabrik, salah kirim, box penyok parah. Tidak bisa retur jika: tidak suka karakter, box sudah dibuka, kerusakan akibat pembeli. Batas klaim: 3x24 jam. Wajib sertakan foto/video unboxing.', 'retur,return,tukar,refund,pengembalian,garansi', NULL, 5),
-            ('policy', 'Garansi Produk', 'Garansi keaslian 100% original berlisensi. Garansi kerusakan pabrik 7 hari. Setiap produk dilengkapi sertifikat keaslian.', 'garansi,warranty,asli,original', NULL, 4),
-            ('policy', 'Jam Operasional', 'Senin-Jumat: 09.00-21.00 WIB, Sabtu: 10.00-20.00 WIB, Minggu & Libur: 10.00-18.00 WIB. Chat AI tersedia 24 jam.', 'jam,buka,operasional,tutup,waktu', NULL, 3),
-            ('guide', 'Cara Merawat Figure', 'Bersihkan debu dengan kuas lembut/microfiber, hindari sinar matahari langsung, simpan di suhu ruangan, gunakan display case akrilik. Jangan tekan bagian kecil, jauhkan dari anak di bawah 3 tahun.', 'rawat,merawat,bersih,tips,perawatan', NULL, 3),
-            ('guide', 'Tips Unboxing', 'Rekam video saat unboxing, buka seal perlahan dengan cutter, periksa kondisi figure sebelum buang box, simpan box original untuk koleksi/resell.', 'unboxing,buka,tips,cara,box', NULL, 2),
-            ('about', 'Tentang BlindBox Couple', 'Toko online blindbox figure bertema pasangan dan romantis. Visi: destinasi #1 blindbox couple di Indonesia. Semua produk original, berlisensi, dan dikurasi langsung.', 'tentang,about,sejarah,brand,toko', NULL, 4),
-            ('promo', 'Promo Bundle Couple', 'Beli 2 box series sama diskon 15%, beli 4 box (full set) diskon 25%, beli 6 box diskon 30% + gratis ongkir. Berlaku setiap hari!', 'promo,diskon,bundle,couple,hemat', NULL, 4),
-            ('promo', 'Program Loyalty', 'Bronze (0-5 beli): pre-order akses. Silver (6-15 beli): diskon 5% + birthday voucher. Gold (16+ beli): diskon 10% + SECRET box guarantee + undangan event.', 'member,loyalty,poin,level', NULL, 3)
-        `);
-        console.log('✅ Data Knowledge (12 entries) berhasil dimasukkan.');
-
-        console.log('\n🎉 Seeder selesai! Database siap digunakan.');
-    } catch (error) {
-        console.error('❌ Seeder gagal:', error.message);
-    } finally {
-        process.exit();
-    }
+// Request
+{
+  "message": "Berapa harga blindbox nailong?",
+  "sessionId": "optional-uuid"   // atau via header x-session-id
 }
 
-runSeeder();
-```
+// Response 200
+{
+  "status": 200,
+  "message": "Sukses",
+  "sessionId": "abc-123-...",
+  "data": "Halo! Blind Box Nailong harganya Rp25.000 ya! 🎁"
+}
 
----
+// Error
+{ "status": 400, "message": "Pesan tidak boleh kosong" }
+{ "status": 500, "message": "Telah terjadi kesalahan. Mohon coba lagi nanti." }
 
-## 📡 API Endpoints (Current)
+Endpoint Lain
+Method 	Endpoint 	Body / Query 	Response
+GET 	/api/products 	?search= (opsional) 	List produk
+POST 	/api/login 	{email, password} 	Data user / 401
+POST 	/api/cart 	{user_id, product_id, quantity} 	201 Created
+GET 	/api/cart 	?user_id= 	List cart item + total
+POST 	api/ai-chat/clear` 	{sessionId} 	200 OK
+POST 	/api/payment/webhook 	{order_id, transaction_status} 	200 OK
+Webhook Payment Status Mapping
+transaction_status 	status_pesanan
+capture, settlement 	success
+cancel, deny, expire 	failed
+lainnya 	pending
+11. Keputusan Arsitektur (ADR)
+# 	Keputusan 	Alternatif 	Alasan
+ADR-1 	Node.js native http (tanpa Express) 	Express / Fastify 	Pembelajaran fundamental; dependensi minimal
+ADR-2 	RAG via MySQL FULLTEXT dulu 	Langsung vector DB 	Cepat implementasi; katalog kecil, FULLTEXT cukup
+ADR-3 	ChromaDB untuk Fase 2 	Pinecone / Qdrant 	Gratis, lokal, mudah, cukup untuk skala ini
+ADR-4 	all-MiniLM-L6-v2 	OpenAI embeddings 	Gratis, lokal, multilingual
+ADR-5 	DeepSeek utama, Groq fallback 	Satu provider saja 	Redundansi; fallback otomatis saat outage
+ADR-6 	Session in-memory 	Redis / DB table 	Cukup untuk dev/single-instance; Redis saat scale-out
+ADR-7 	Reinforcement message tiap turn 	Hanya system prompt 	Mitigasi jailbreak via pesan panjang
+12. Roadmap Teknis
+Fase 	Item 	Status
+1 	CRUD produk, cart, login dasar 	✅ Selesai
+1 	AI chatbot + session memory 	✅ Selesai
+1 	RAG via MySQL FULLTEXT 	✅ Selesai
+1 	Anti-jailbreak (reinforcement) 	✅ Selesai
+2 	ChromaDB + embedding pipeline 	🔜 Next
+2 	Intent router aktif (hemat token) 	🔜 Next
+2 	Similarity threshold kalibrasi 	🔜 Next
+3 	Redis session store 	📋 Planned
+3 	JWT auth + bcrypt 	📋 Planned
+3 	Admin panel CRUD knowledge 	📋 Planned
+3 	Auto-sync MySQL → ChromaDB 	📋 Planned
+4 	Deploy production (Docker Compose) 	📋 Planned
 
-| Method | Endpoint               | Deskripsi                      | Auth |
-|--------|------------------------|--------------------------------|------|
-| GET    | `/api/products`        | List & search produk           | ❌   |
-| POST   | `/api/login`           | Login user/admin               | ❌   |
-| POST   | `/api/cart`            | Tambah item ke keranjang       | ❌   |
-| GET    | `/api/cart`            | Lihat isi keranjang            | ❌   |
-| POST   | `/api/ai-chat`         | Chat AI (DeepSeek)             | ❌   |
-| POST   | `/api/ai-chat/clear`   | Hapus session chat             | ❌   |
-| POST   | `/api/payment/webhook` | Webhook pembayaran (Midtrans)  | ❌   |
+    📝 Pemeliharaan dokumen: update dokumen ini setiap ada perubahan arsitektur signifikan. Cantumkan tanggal & penanggung jawab di commit message.
 
----
 
-## 🚀 Cara Menjalankan
+## 📌 Cara Pakai
 
 ```bash
-# 1. Install dependencies
-cd backend
-npm install
+mkdir docs
+# simpan sebagai docs/ARCHITECTURE.md
+git add docs/ARCHITECTURE.md
+git commit -m "docs: tambah dokumentasi arsitektur teknis internal"
 
-# 2. Konfigurasi environment (.env)
-GROQ_API_KEY=your_groq_api_key
-DS_API_KEY=your_deepseek_api_key
-
-# 3. Jalankan migrasi database
-npm run migrate
-
-# 4. Jalankan seeder data awal
-npm run seed
-
-# 5. Jalankan server
-npm run dev              # Stateless chat (server.js)
-npm run dev1             # Session chat (serverWithSession.js)
-```
-
----
-
-## 📊 Arsitektur Keseluruhan
-
-```
-┌─────────────┐     ┌──────────────┐     ┌──────────────┐
-│  Frontend   │────▶│  Node.js     │────▶│   MySQL      │
-│  (ai.html)  │     │  Backend     │     │  (SQL Data)  │
-└─────────────┘     │              │     └──────────────┘
-                    │  ┌────────┐  │     ┌──────────────┐
-                    │  │ Intent │  │────▶│  ChromaDB    │
-                    │  │ Router │  │     │  (Vectors)   │
-                    │  └────────┘  │     └──────────────┘
-                    │              │     ┌──────────────┐
-                    │              │────▶│  DeepSeek    │
-                    │              │     │  (LLM API)   │
-                    └──────────────┘     └──────────────┘
-```
-
----
-
-> 📝 **Catatan**: Dokumen ini dibuat berdasarkan analisis kode backend yang ada. Implementasi RAG pipeline (ChromaDB + embedding) dan intent router masih dalam tahap perencanaan dan belum terimplementasi di codebase saat ini. Server saat ini menggunakan pendekatan *full-context injection* dimana semua produk dikirim sebagai string ke dalam system prompt LLM.
+✨ Perbaikan dari Dokumen Lama
+Aspek 	Dokumen Lama 	Sekarang
+Struktur 	Mengalir tanpa daftar isi 	12 bab + table of contents
+Data seed 	SQL INSERT lengkap dipajang 	Dihapus (itu tugas seed.js, bukan docs)
+Prompt AI 	Ditulis utuh 	Dirangkum jadi struktur + strategi defense
+Keputusan desain 	Tidak dijelaskan 	Ditambah ADR table (kenapa native Node, kenapa ChromaDB, dll)
+Session & webhook 	Tidak didokumentasikan 	Ditambah detail implementasi
+Status implementasi 	Tidak jelas mana yang jalan 	Roadmap fase + status ✅/🔜/📋
