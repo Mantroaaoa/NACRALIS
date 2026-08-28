@@ -6,14 +6,17 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "dev1": "nodemon serverWithSession.js",
     "migrate": "node database/migrate.js",
     "seed": "node database/seed.js"
-},
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "mysql2": "^3.23.4"
+    "mysql2": "^3.23.4",
+    "nodemon": "^3.1.14",
+    "openai": "^7.5.0"
   }
 }
