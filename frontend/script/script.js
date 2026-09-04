@@ -12,7 +12,7 @@ function backModel(model){
 window.addEventListener('scroll', function(){
     const nav = document.querySelector('nav')
     const navLink = document.querySelectorAll('.navLink')
-    if(window.scrollY >= 10){
+    if(window.scrollY >= 300){
         nav.classList.add ('navScrolled')
         navLink.classList.add ('navLinkScrolled')
         console.log('woi')
@@ -21,3 +21,23 @@ window.addEventListener('scroll', function(){
         navLink.classList.remove ('navLinkScrolled')
     }
 })
+
+const nav = document.querySelector('nav');
+let lastScrollY = window.scrollY;
+
+window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 0) {
+        nav.classList.remove('nav-hidden');
+        return;
+    }
+    if (currentScrollY > lastScrollY) {
+        nav.classList.add('nav-hidden');
+    } 
+    else {
+        nav.classList.remove('nav-hidden');
+    }
+
+    lastScrollY = currentScrollY;
+}); 
