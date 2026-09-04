@@ -11,40 +11,213 @@
 </head>
 <body>
     <nav>
-        <img class="navLogo" src="assets/BlindSpider.png" alt="">
+        <span class="navLeft navLogo">BLIND</span>
+        <ul class="navMid">
+            <li class="navItem"><a class="navLink" href="#">Home</a></li>
+            <li class="navItem"><a class="navLink" href="#">Product</a></li>
+            <li class="navItem"><a class="navLink" href="#">About Us</a></li>
+            <li class="navItem"><a class="navLink" href="#">Review</a></li>
+        </ul>
         <ul class="navRight">
-            <li class="navItem navSearch"><i class="bx bx-search"></i></li>
-            <li class="navItem navCart"><i class="bx bx-shopping-bag"></i></li>
-            <li class="navItem navUser"><i class="bx bx-user"></i></li>
-            <li class="navItem navBars"><i class="bx bx-menu"></i></li>
+            <!-- <li class="navItem"><i class="fas fa-search navItem"></i></li> -->
+            <li class="navItem"><a class="navLogin" href="#">Login</a></li>
+            <!-- <li class="navItem"><i class="fas fa-cart-shopping navItem"></i></li>
+            <li class="navItem"><i class="fas fa-user navItem"></i></li> -->
+            <li class="navItem"><a class="navContact" href="#">Contact <i class="fas fa-arrow-right"></i></a></li>
         </ul>
     </nav>
-    <div class="jumbotronSpider jumbotron">
-        <div class="jumbotronLeft">
-            <p class="jumbotronDesk">"Unbox the multiverse. Collect exclusive Spider-Man suits, rare secret variants, and premium mini figures crafted for true web-slingers."</p>
-            <a href="#a" class="jumbotronBtn">Shop Now <i class="fas fa-arrow-right"></i></a>
+
+    <div class="jumbotronWrapper">
+
+        <div class="jumbotron jumbotronSpider slide active" data-index="0" style="background-image: url('assets/spidermanJumbotron.jpeg');">
+            <div class="jumbotronLeft">
+                <p class="jumbotronDesk">"Unbox the multiverse. Collect exclusive Spider-Man suits, rare secret variants, and premium mini figures crafted for true web-slingers."</p>
+                <a href="#a" class="jumbotronBtn">Shop Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="jumbotronRight">
+                <model-viewer 
+                    id="myModel1"
+                    src="assets/SpiderMan-New.glb" 
+                    auto-rotate
+                    loading="lazy"
+                    camera-orbit="160deg 80deg 100%"
+                    orientation="-20deg 0deg -40deg"
+                >
+                </model-viewer>
+            </div>
         </div>
-        <div class="jumbotronRight">
-            <model-viewer 
-                id="myModel1"
-                src="assets/BlindBoxNew.glb" 
-                auto-rotate
-                loading="lazy"
-                camera-orbit="160deg 80deg 100%"
-                orientation="-20deg 0deg -40deg"
-            >
-            </model-viewer>
+
+        <div class="jumbotron jumbotronNailong slide" data-index="1" style="background-image: url('assets/nailongJumbotron.jpeg');">
+            <div class="jumbotronLeft">
+                <p class="jumbotronDesk">"Enter the world of Nailong. Discover adorable mystery figures inspired by the viral Chinese internet dragon — rare, cute, and highly collectible."</p>
+                <a href="#a" class="jumbotronBtn">Shop Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="jumbotronRight">
+                <model-viewer 
+                    id="myModel2"
+                    src="assets/Nailong.glb" 
+                    auto-rotate
+                    loading="lazy"
+                    camera-orbit="160deg 80deg 100%"
+                    orientation="-20deg 0deg -40deg"
+                >
+                </model-viewer>
+            </div>
         </div>
+
+        <div class="jumbotron jumbotronBubuDudu slide" data-index="2" style="background-image: url('assets/bubuDuduJumbotron.jpeg');">
+            <div class="jumbotronLeft">
+                <p class="jumbotronDesk">"Meet Bubu & Dudu — the wholesome polar bear duo that stole the internet's heart. Collect their adorable blind box figures before they're gone!"</p>
+                <a href="#a" class="jumbotronBtn">Shop Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="jumbotronRight jumbotronRight--bubu">
+                <img src="assets/bubuDuduJumbotron.jpeg" alt="BubuDudu" class="bubuDuduImg">
+            </div>
+        </div>
+
         <div class="jumbotronArrowBox">
-            <a class="arrowLeft jumbotronArrow" href="#"><i class="fas fa-arrow-left"></i></a>
-            <a class="arrowRight jumbotronArrow" href="#"><i class="fas fa-arrow-right"></i></a>
+            <button class="arrowLeft jumbotronArrow" id="arrowLeft" aria-label="Previous slide"><i class="fas fa-arrow-left"></i></button>
+            <button class="arrowRight jumbotronArrow" id="arrowRight" aria-label="Next slide"><i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <div class="jumbotronDots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
         </div>
     </div>
 
+    <section class="product-section">
+        <div class="productTitle">
+            <div class="productTitleLeft">
+                <h4>Product</h4>
+                <h1>Choose <br> Your Mystery</h1>
+            </div>
+            <p class="productTitleRight">
+                "Dive into our latest blind box series. Will you be the lucky one to unbox that rare secret figure today?"
+            </p>
+        </div>
+        <div class="productGrid">
+            <div class="productCard">
+                <div class="productImg">
+                    <img class="productLogo" src="assets/BlindSpider.png" alt="">
+                    <model-viewer
+                        onmouseout="backModel(this)"
+                        class="productModel"
+                        src="assets/SpiderMan-New.glb" 
+                        loading="lazy"
+                        camera-orbit="-160deg 80deg 100%"
+                        shadow-intensity="1"
+                        shadow-softness="1"
+                        camera-controls
+                        disable-zoom
+                    >
+                    </model-viewer>
+                </div>
+                <div class="productDesk">
+                    <div class="productDesk-top">
+                        <span class="productTag">
+                            Blind Box
+                        </span>
+                        <i onclick="changeHeart(this)" class="fas fa-heart productHeart"></i>
+                    </div>
+                    <h1 class="productName">Spider-Man Blind Box</h1>
+                    <div class="productDesk-bottom">
+                        <div class="productPrice">
+                            <h6>Price</h6>
+                            <h4 class="productPriceNominal">IDR 25.000</h4>
+                        </div>
+                        <a class="productButton" href="#a">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="productCard">
+                <div class="productImg">
+                    <img class="productLogo" src="assets/BlindSpider.png" alt="">
+                    <model-viewer
+                        onmouseout="backModel(this)"
+                        class="productModel"
+                        src="assets/SpiderMan-New.glb" 
+                        loading="lazy"
+                        camera-orbit="-160deg 80deg 100%"
+                        shadow-intensity="1"
+                        shadow-softness="1"
+                        camera-controls
+                        disable-zoom
+                    >
+                    </model-viewer>
+                </div>
+                <div class="productDesk">
+                    <div class="productDesk-top">
+                        <span class="productTag">
+                            Blind Box
+                        </span>
+                       <i onclick="changeHeart(this)" class="fas fa-heart productHeart"></i>
+                    </div>
+                    <h1 class="productName">Spider-Man Blind Box</h1>
+                    <div class="productDesk-bottom">
+                        <div class="productPrice">
+                            <h6>Price</h6>
+                            <h4 class="productPriceNominal">IDR 25.000</h4>
+                        </div>
+                        <a class="productButton" href="#a">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="productCard">
+                <div class="productImg">
+                    <img class="productLogo" src="assets/BlindSpider.png" alt="">
+                    <model-viewer
+                        onmouseout="backModel(this)"
+                        class="productModel"
+                        src="assets/SpiderMan-New.glb" 
+                        loading="lazy"
+                        camera-orbit="-160deg 80deg 100%"
+                        shadow-intensity="1"
+                        shadow-softness="1"
+                        camera-controls
+                        disable-zoom
+                    >
+                    </model-viewer>
+                </div>
+                <div class="productDesk">
+                    <div class="productDesk-top">
+                        <span class="productTag">
+                            Blind Box
+                        </span>
+                        <i onclick="changeHeart(this)" class="fas fa-heart productHeart"></i>
+                    </div>
+                    <h1 class="productName">Spider-Man Blind Box</h1>
+                    <div class="productDesk-bottom">
+                        <div class="productPrice">
+                            <h6>Price</h6>
+                            <h4 class="productPriceNominal">IDR 25.000</h4>
+                        </div>
+                        <a class="productButton" href="#a">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="aboutUs">
+        <div class="aboutUsLeft">
+            <h1 class="aboutUsTitle"><span class="aboutUsTag">About Us</span> Unbox The Magic. The Thrill in Every Box</h1>
+            <p class="aboutUsDesk">Welcome to BLIND, where every box holds a new adventure! We believe that the best things in life come with a little bit of mystery. We are passionate about bringing the thrill of the unboxing experience right to your doorstep, delivering joy and excitement with every single order.</p>
+            <a href="#" class="aboutUsBtn">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="aboutUsRight">
+            <img class="aboutUsImg" src="assets/aboutus-img.jpeg" alt="aboutUsImg">
+        </div>
+
+        <!-- <div class="bola1"></div>
+        <div class="bola2"></div> -->
+    </section>
 
 
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+    <script src="script/geser.js"></script>
+    <script src="script/script.js"></script>
 
 </body>
 </html>
