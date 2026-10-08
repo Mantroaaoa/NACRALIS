@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacralis - Daftar Alamat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../syle.css">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="account-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="assets/LogoBlue.png" alt="Nacralis Logo">
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="pesananSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesanan Saya</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="favorit.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorit</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="daftarAlamat.html" class="sidebar-menu-item active">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Daftar Alamat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ulasanSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Ulasan Saya</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <div class="profile-menu-dropdown" id="profileDropdown">
+                    <a href="myAccount.html" class="profile-menu-dropdown-item">My Profile</a>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-menu-dropdown-item">Change Account</a>
+                </div>
+
+                <div class="profile-card-toggle" id="profileToggleBtn">
+                    <div class="profile-card-info">
+                        <div class="profile-avatar-small"></div>
+                        <div class="profile-details">
+                            <span class="profile-name">Dharmantra</span>
+                            <span class="profile-email">dharmantran@gmail.com</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up profile-toggle-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <ul class="top-nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#product">Product</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#review">Review</a></li>
+                </ul>
+            </header>
+
+            <div class="address-header-row">
+                <h1 class="page-title">Daftar Alamat</h1>
+                <button class="btn-add-address" id="openAddModalBtn">
+                    <span>+ Tambah Alamat</span>
+                </button>
+            </div>
+
+            <div id="addressListContainer">
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Alamat Baru</h3>
+                <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="addressForm">
+                <div class="form-group">
+                    <label for="labelAlamat">Label Alamat</label>
+                    <input type="text" id="labelAlamat" placeholder="Contoh: Rumah, Kantor, Apartemen" required>
+                </div>
+                <div class="form-group">
+                    <label for="namaPenerima">Nama Penerima</label>
+                    <input type="text" id="namaPenerima" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label for="noTelepon">Nomor Telepon</label>
+                    <input type="text" id="noTelepon" placeholder="Contoh: 0857-xxxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="alamatLengkap">Alamat Lengkap</label>
+                    <textarea id="alamatLengkap" rows="3" placeholder="Jl. ..., Kecamatan, Kabupaten/Kota, Provinsi" required></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="isPrimary">
+                    <label for="isPrimary">Jadikan Alamat Utama</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelModalBtn">Batal</button>
+                    <button type="submit" class="btn-submit">Simpan Alamat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const profileToggleBtn = document.getElementById('profileToggleBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        profileToggleBtn.addEventListener('click', () => {
+            profileDropdown.classList.toggle('show');
+            profileToggleBtn.classList.toggle('active');
+        });
+
+        const addressModal = document.getElementById('addressModal');
+        const openAddModalBtn = document.getElementById('openAddModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelModalBtn = document.getElementById('cancelModalBtn');
+        const addressForm = document.getElementById('addressForm');
+
+        const defaultAddresses = [
+            {
+                id: '1',
+                label: 'Rumah',
+                recipient: 'Nyoman Dharmantra',
+                phone: '0857-9257-1057',
+                fullAddress: 'Jl. Cempaka 2, No.1, Abiansemal, Badung, Bali, Indonesia',
+                isPrimary: true
+            },
+            {
+                id: '2',
+                label: 'Kantor',
+                recipient: 'Nyoman Dharmantra',
+                phone: '0857-9257-1057',
+                fullAddress: 'Jl. Tukad Citarum 2, Renon, Denpasar Timur, Bali',
+                isPrimary: false
+            }
+        ];
+
+        function loadAddresses() {
+            let addresses = JSON.parse(localStorage.getItem('user_addresses') || 'null');
+            if (!addresses) {
+                addresses = defaultAddresses;
+                localStorage.setItem('user_addresses', JSON.stringify(addresses));
+            }
+
+            const container = document.getElementById('addressListContainer');
+            container.innerHTML = '';
+
+            if (addresses.length === 0) {
+                container.innerHTML = `
+                    <div class="address-card">
+                        <div class="empty-state-box">
+                            <i class="fa-solid fa-id-card empty-heart-icon"></i>
+                            <p>Belum ada alamat tersimpan</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            addresses.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'address-card';
+                card.innerHTML = `
+                    <div class="address-card-top">
+                        <h3 class="address-label">${item.label}</h3>
+                        ${item.isPrimary ? '<span class="primary-badge">Alamat Utama</span>' : ''}
+                    </div>
+                    <div class="address-recipient">${item.recipient} &middot; ${item.phone}</div>
+                    <div class="address-full">${item.fullAddress}</div>
+                    <div class="address-actions">
+                        <a href="#" class="address-action-link" onclick="deleteAddress('${item.id}')">Hapus Alamat</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteAddress(id) {
+            let addresses = JSON.parse(localStorage.getItem('user_addresses') || '[]');
+            addresses = addresses.filter(item => item.id !== id);
+            localStorage.setItem('user_addresses', JSON.stringify(addresses));
+            loadAddresses();
+        }
+
+        openAddModalBtn.addEventListener('click', () => {
+            addressForm.reset();
+            addressModal.classList.add('show');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            addressModal.classList.remove('show');
+        });
+
+        cancelModalBtn.addEventListener('click', () => {
+            addressModal.classList.remove('show');
+        });
+
+        addressForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const label = document.getElementById('labelAlamat').value.trim();
+            const recipient = document.getElementById('namaPenerima').value.trim();
+            const phone = document.getElementById('noTelepon').value.trim();
+            const fullAddress = document.getElementById('alamatLengkap').value.trim();
+            const isPrimary = document.getElementById('isPrimary').checked;
+
+            let addresses = JSON.parse(localStorage.getItem('user_addresses') || '[]');
+
+            if (isPrimary) {
+                addresses.forEach(a => a.isPrimary = false);
+            }
+
+            const newAddress = {
+                id: Date.now().toString(),
+                label: label,
+                recipient: recipient,
+                phone: phone,
+                fullAddress: fullAddress,
+                isPrimary: isPrimary
+            };
+
+            addresses.unshift(newAddress);
+            localStorage.setItem('user_addresses', JSON.stringify(addresses));
+            addressModal.classList.remove('show');
+            loadAddresses();
+        });
+
+        document.addEventListener('DOMContentLoaded', loadAddresses);
+    </script>
+</body>
+</html>

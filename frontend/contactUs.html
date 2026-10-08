@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - NACRALIS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+
+</head>
+<body>
+    <nav>
+        <img src="assets/LogoBlue.png" class="navLogo navLeft" alt="">
+        <ul class="navMid">
+            <li class="navItem"><a class="navLink" href="index.html#home">Home</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#product">Product</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#about">About Us</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#review">Review</a></li>
+        </ul>
+        <ul class="navRight">
+            <!-- <li class="navItem"><i class="fas fa-search navItem"></i></li> -->
+            <li class="navItem"><a class="navLogin" href="login.html">Login</a></li>
+            <!-- <li class="navItem"><i class="fas fa-cart-shopping navItem"></i></li>
+            <li class="navItem"><i class="fas fa-user navItem"></i></li> -->
+            <li class="navItem"><a class="navContact blueButton" href="contact.html">Contact <i class="fas fa-arrow-right"></i></a></li>
+        </ul>
+    </nav>
+
+    <main class="contactUs">
+        <div class="container">
+            <div class="left-col">
+              <div class="map-card">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.316828591873!2d115.2289635!3d-8.6738596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd240f1a6c40001%3A0x6b77241315e10bb4!2sJl.%20Tukad%20Citarum%2C%20Renon%2C%20Denpasar%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+        
+              <div class="info-card">
+                <div class="info-item">
+                  <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div class="info-text">
+                    <h4>Email</h4>
+                    <p>nacralis@gmail.com</p>
+                  </div>
+                </div>
+        
+                <div class="info-item">
+                  <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div class="info-text">
+                    <h4>Phone Number</h4>
+                    <p>087564736453</p>
+                  </div>
+                </div>
+        
+                <div class="info-item">
+                  <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div class="info-text">
+                    <h4>Location</h4>
+                    <p>Jl. Tukad Citarum, Renon, Denpasar Timur</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+        
+            <div class="form-card">
+              <div class="form-header">
+                <h1>Get In Touch</h1>
+                <p>Our friendly team would love to hear from you</p>
+              </div>
+        
+              <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                  <label for="fullName">FULL NAME</label>
+                  <input type="text" id="fullName" class="form-control" placeholder="Full Name" required />
+                </div>
+        
+                <div class="form-group">
+                  <label for="email">EMAIL</label>
+                  <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required />
+                </div>
+        
+                <div class="form-group">
+                  <label for="phone">PHONE NUMBER</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="08***********" required />
+                </div>
+        
+                <div class="form-group">
+                  <label for="message">MESSAGE</label>
+                  <textarea id="message" class="form-control" placeholder="Leave Us a Message.." required></textarea>
+                </div>
+        
+                <div class="checkbox-group">
+                  <input type="checkbox" id="privacy" required />
+                  <label for="privacy">I Agree With Friendly <a href="po&too.html">Privacy policy</a></label>
+                </div>
+        
+                <button type="submit" class="submit-btn">Send Message</button>
+              </form>
+            </div>
+        </div>
+  </main>
+
+
+  <footer>
+        <div class="footerTop">
+            <div class="footerLeft">
+                <h1 class="footerLinkTitle contactLeftTitle">Contact</h1>
+                <ul class="contactList">
+                    <li class="contactItem contactNo"> <i class="fas fa-phone"></i> 0857463746253</li>
+                    <li class="contactItem contactMail"> <i class="fas fa-envelope"></i> Blind@gmail.com</li>
+                    <li class="contactItem contactLocation"> <i class="fas fa-location-pin"></i> Jl. Tukad Citarum 2, Renon,
+                        Denpasar Timur</li>
+                </ul>
+            </div>
+            <div class="footerRight">
+                <ul class="footerRightMenu">
+                    <h1 class="footerLinkTitle">Menu</h1>
+                    <li><a class="footerRightLink" href="#">Home</a></li>
+                    <li><a class="footerRightLink" href="#">Product</a></li>
+                    <li><a class="footerRightLink" href="#">About Us</a></li>
+                    <li><a class="footerRightLink" href="#">Review</a></li>
+                    <li><a class="footerRightLink" href="#">Contact</a></li>
+                </ul>
+                <ul class="footerRightLegal">
+                    <h1 class="footerLinkTitle">Legal</h1>
+                    <li><a class="footerRightLink" href="">Privacy Policy</a></li>
+                    <li><a class="footerRightLink" href="">Terms of Office</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footerLine">
+        <div class="footerBottom">
+            <span class="footerCopyright">Copyright © 2026 BLIND</span>
+            <ul class="footerSosmed">
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-tiktok"></i></a></li>
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-youtube"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>

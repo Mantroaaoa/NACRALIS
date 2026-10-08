@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacralis - My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../syle.css">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="account-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="assets/LogoBlue.png" alt="Nacralis Logo">
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="pesananSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesanan Saya</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="favorit.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorit</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="daftarAlamat.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Daftar Alamat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ulasanSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Ulasan Saya</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <div class="profile-menu-dropdown" id="profileDropdown">
+                    <a href="myAccount.html" class="profile-menu-dropdown-item">My Profile</a>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-menu-dropdown-item">Change Account</a>
+                </div>
+
+                <div class="profile-card-toggle" id="profileToggleBtn">
+                    <div class="profile-card-info">
+                        <div class="profile-avatar-small"></div>
+                        <div class="profile-details">
+                            <span class="profile-name">Dharmantra</span>
+                            <span class="profile-email">dharmantran@gmail.com</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up profile-toggle-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <ul class="top-nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#product">Product</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#review">Review</a></li>
+                </ul>
+            </header>
+
+            <h1 class="page-title">My Profile</h1>
+
+            <section class="content-card header-profile-card">
+                <div class="avatar-wrapper">
+                    <div class="avatar-large"></div>
+                    <div class="camera-badge">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+                <div class="user-main-info">
+                    <h2>Nyoman Dharmantra</h2>
+                    <p>dharmantran@gmail.com</p>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="card-header-row">
+                    <h3>Personal Information</h3>
+                    <button class="btn-edit">
+                        <span>Edit</span>
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">First Name</span>
+                        <span class="info-value">Nyoman</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Name</span>
+                        <span class="info-value">Dharmantra</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date of Birth</span>
+                        <span class="info-value">04 - 08 - 2010</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email Adress</span>
+                        <span class="info-value">dharmantran@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone Number</span>
+                        <span class="info-value">0857-9257-1057</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="card-header-row">
+                    <h3>Adress</h3>
+                    <button class="btn-edit">
+                        <span>Edit</span>
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Country</span>
+                        <span class="info-value">Indonesia</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">City</span>
+                        <span class="info-value">Badung, Abiansemal</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Full Adress</span>
+                        <span class="info-value">Jl. Cempaka 2, No.1</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const profileToggleBtn = document.getElementById('profileToggleBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        profileToggleBtn.addEventListener('click', () => {
+            profileDropdown.classList.toggle('show');
+            profileToggleBtn.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

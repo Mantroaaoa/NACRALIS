@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacralis - Pesanan Saya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../syle.css">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="account-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="assets/LogoBlue.png" alt="Nacralis Logo">
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="pesananSaya.html" class="sidebar-menu-item active">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesanan Saya</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="favorit.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorit</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="daftarAlamat.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Daftar Alamat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ulasanSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Ulasan Saya</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <div class="profile-menu-dropdown" id="profileDropdown">
+                    <a href="myAccount.html" class="profile-menu-dropdown-item">My Profile</a>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-menu-dropdown-item">Change Account</a>
+                </div>
+
+                <div class="profile-card-toggle" id="profileToggleBtn">
+                    <div class="profile-card-info">
+                        <div class="profile-avatar-small"></div>
+                        <div class="profile-details">
+                            <span class="profile-name">Dharmantra</span>
+                            <span class="profile-email">dharmantran@gmail.com</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up profile-toggle-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <ul class="top-nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#product">Product</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#review">Review</a></li>
+                </ul>
+            </header>
+
+            <h1 class="page-title">Pesanan Saya</h1>
+
+            <section class="content-card">
+                <ul class="orders-tabs">
+                    <li><a href="#" class="tab-item active">Semua Pesanan</a></li>
+                    <li><a href="#" class="tab-item">Diproses</a></li>
+                    <li><a href="#" class="tab-item">Dikirim</a></li>
+                    <li><a href="#" class="tab-item">Selesai</a></li>
+                </ul>
+
+                <div class="empty-state-box">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <p>Belum ada pesanan</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const profileToggleBtn = document.getElementById('profileToggleBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        profileToggleBtn.addEventListener('click', () => {
+            profileDropdown.classList.toggle('show');
+            profileToggleBtn.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

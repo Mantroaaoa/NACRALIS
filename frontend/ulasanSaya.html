@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacralis - Ulasan Saya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../syle.css">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="account-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="assets/LogoBlue.png" alt="Nacralis Logo">
+            </div>
+
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="pesananSaya.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesanan Saya</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="favorit.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorit</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="daftarAlamat.html" class="sidebar-menu-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Daftar Alamat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="ulasanSaya.html" class="sidebar-menu-item active">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Ulasan Saya</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <div class="profile-menu-dropdown" id="profileDropdown">
+                    <a href="myAccount.html" class="profile-menu-dropdown-item">My Profile</a>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-menu-dropdown-item">Change Account</a>
+                </div>
+
+                <div class="profile-card-toggle" id="profileToggleBtn">
+                    <div class="profile-card-info">
+                        <div class="profile-avatar-small"></div>
+                        <div class="profile-details">
+                            <span class="profile-name">Dharmantra</span>
+                            <span class="profile-email">dharmantran@gmail.com</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up profile-toggle-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <ul class="top-nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#product">Product</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#review">Review</a></li>
+                </ul>
+            </header>
+
+            <div class="address-header-row">
+                <h1 class="page-title">Ulasan Saya</h1>
+                <button class="btn-add-address" id="openAddReviewBtn">
+                    <span>+ Tambah Ulasan</span>
+                </button>
+            </div>
+
+            <div id="reviewListContainer">
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Edit / Tambah Ulasan (Image 2 style) -->
+    <div class="modal-overlay" id="reviewModal">
+        <div class="modal-content-rate">
+            <div class="rate-modal-header">
+                <h3>Rate Your Experience!</h3>
+                <button class="btn-close-circle" id="closeReviewModalBtn">x</button>
+            </div>
+            <p class="rate-modal-subtitle">We love to hear form you! How's your experience with the product?</p>
+            <form id="reviewForm">
+                <input type="hidden" id="reviewId">
+                <input type="hidden" id="productName">
+                <div class="rate-star-picker" id="starPicker">
+                    <i class="fa-solid fa-star star-option" data-rating="1"></i>
+                    <i class="fa-solid fa-star star-option" data-rating="2"></i>
+                    <i class="fa-solid fa-star star-option" data-rating="3"></i>
+                    <i class="fa-solid fa-star star-option" data-rating="4"></i>
+                    <i class="fa-solid fa-star star-option" data-rating="5"></i>
+                </div>
+                <div class="rate-status-label" id="rateStatusLabel">Average, need improvement!</div>
+                <textarea id="reviewComment" class="rate-textarea" placeholder="Write your review here..." required></textarea>
+                <button type="submit" class="btn-send-review">Send Review</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Profile dropdown toggle logic
+        const profileToggleBtn = document.getElementById('profileToggleBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        profileToggleBtn.addEventListener('click', () => {
+            profileDropdown.classList.toggle('show');
+            profileToggleBtn.classList.toggle('active');
+        });
+
+        // Reviews management logic
+        const reviewModal = document.getElementById('reviewModal');
+        const openAddReviewBtn = document.getElementById('openAddReviewBtn');
+        const closeReviewModalBtn = document.getElementById('closeReviewModalBtn');
+        const reviewForm = document.getElementById('reviewForm');
+        const starOptions = document.querySelectorAll('#starPicker .star-option');
+        const rateStatusLabel = document.getElementById('rateStatusLabel');
+        
+        let currentRating = 4;
+
+        const ratingLabels = {
+            1: 'Very poor, needs major work!',
+            2: 'Below average experience!',
+            3: 'Satisfactory, could be better!',
+            4: 'Average, need improvement!',
+            5: 'Excellent, loved it!'
+        };
+
+        const defaultReviews = [
+            {
+                id: 'rev-1',
+                productName: 'Kalung Kerang',
+                rating: 5,
+                date: '10 September 2026',
+                comment: 'Desainnya cantik dan detail kerangnya sangat halus. Pengiriman juga rapi.'
+            },
+            {
+                id: 'rev-2',
+                productName: 'Gelang Kerang',
+                rating: 4,
+                date: '10 September 2026',
+                comment: 'Nyaman dipakai sehari-hari, warnanya sesuai foto produk.'
+            }
+        ];
+
+        function getReviews() {
+            let reviews = JSON.parse(localStorage.getItem('user_reviews') || 'null');
+            if (!reviews) {
+                reviews = defaultReviews;
+                localStorage.setItem('user_reviews', JSON.stringify(reviews));
+            }
+            return reviews;
+        }
+
+        function setReviews(reviews) {
+            localStorage.setItem('user_reviews', JSON.stringify(reviews));
+        }
+
+        function setStarRating(rating) {
+            currentRating = rating;
+            if (rateStatusLabel) {
+                rateStatusLabel.innerText = ratingLabels[rating] || 'Average, need improvement!';
+            }
+            starOptions.forEach(star => {
+                const starVal = parseInt(star.getAttribute('data-rating'));
+                if (starVal <= rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Star picker interactive hover & click
+        starOptions.forEach(star => {
+            star.addEventListener('mouseenter', () => {
+                const hoverVal = parseInt(star.getAttribute('data-rating'));
+                if (rateStatusLabel) {
+                    rateStatusLabel.innerText = ratingLabels[hoverVal] || '';
+                }
+                starOptions.forEach(s => {
+                    const sVal = parseInt(s.getAttribute('data-rating'));
+                    if (sVal <= hoverVal) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+
+            star.addEventListener('mouseleave', () => {
+                setStarRating(currentRating);
+            });
+
+            star.addEventListener('click', () => {
+                const clickVal = parseInt(star.getAttribute('data-rating'));
+                setStarRating(clickVal);
+            });
+        });
+
+        function renderStarsHTML(rating) {
+            let starsHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    starsHTML += '<i class="fa-solid fa-star"></i>';
+                } else {
+                    starsHTML += '<i class="fa-solid fa-star empty"></i>';
+                }
+            }
+            return starsHTML;
+        }
+
+        function loadReviews() {
+            const reviews = getReviews();
+            const container = document.getElementById('reviewListContainer');
+            container.innerHTML = '';
+
+            if (reviews.length === 0) {
+                container.innerHTML = `
+                    <div class="content-card">
+                        <div class="empty-state-box">
+                            <i class="fa-solid fa-comment-dots empty-heart-icon"></i>
+                            <p>Belum ada ulasan yang diberikan</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            reviews.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="review-card-header">
+                        <h3 class="review-product-name">${item.productName}</h3>
+                        <div class="review-stars-display">
+                            ${renderStarsHTML(item.rating)}
+                        </div>
+                    </div>
+                    <span class="review-date-text">Diulas pada ${item.date}</span>
+                    <p class="review-comment-text">${item.comment}</p>
+                    <div class="review-card-actions">
+                        <button class="btn-edit-review" onclick="editReview('${item.id}')">Edit Ulasan</button>
+                        <button class="btn-delete-review" onclick="deleteReview('${item.id}')">Hapus</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.editReview = function(id) {
+            const reviews = getReviews();
+            const target = reviews.find(r => r.id === id);
+            if (!target) return;
+
+            document.getElementById('reviewId').value = target.id;
+            document.getElementById('productName').value = target.productName;
+            document.getElementById('reviewComment').value = target.comment;
+            setStarRating(target.rating);
+
+            reviewModal.classList.add('show');
+        };
+
+        window.deleteReview = function(id) {
+            let reviews = getReviews();
+            reviews = reviews.filter(r => r.id !== id);
+            setReviews(reviews);
+            loadReviews();
+        };
+
+        if (openAddReviewBtn) {
+            openAddReviewBtn.addEventListener('click', () => {
+                reviewForm.reset();
+                document.getElementById('reviewId').value = '';
+                document.getElementById('productName').value = 'Kalung Kerang';
+                setStarRating(4);
+                reviewModal.classList.add('show');
+            });
+        }
+
+        function closeModal() {
+            reviewModal.classList.remove('show');
+        }
+
+        closeReviewModalBtn.addEventListener('click', closeModal);
+
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('reviewId').value;
+            let productName = document.getElementById('productName').value.trim();
+            if (!productName) productName = 'Kalung Kerang';
+            const comment = document.getElementById('reviewComment').value.trim();
+            const rating = currentRating;
+
+            let reviews = getReviews();
+
+            if (id) {
+                // Update existing review
+                const index = reviews.findIndex(r => r.id === id);
+                if (index !== -1) {
+                    reviews[index].productName = productName;
+                    reviews[index].comment = comment;
+                    reviews[index].rating = rating;
+                }
+            } else {
+                // Create new review
+                const today = new Date();
+                const day = today.getDate();
+                const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+                const month = monthNames[today.getMonth()];
+                const year = today.getFullYear();
+                const formattedDate = `${day} ${month} ${year}`;
+
+                const newReview = {
+                    id: 'rev-' + Date.now(),
+                    productName: productName,
+                    rating: rating,
+                    date: formattedDate,
+                    comment: comment
+                };
+                reviews.unshift(newReview);
+            }
+
+            setReviews(reviews);
+            closeModal();
+            loadReviews();
+        });
+
+        document.addEventListener('DOMContentLoaded', loadReviews);
+    </script>
+</body>
+</html>
