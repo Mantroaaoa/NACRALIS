@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -35,12 +35,6 @@
                     <a href="favorit.html" class="sidebar-menu-item active">
                         <i class="fa-solid fa-heart"></i>
                         <span>Favorit</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="daftarAlamat.html" class="sidebar-menu-item">
-                        <i class="fa-solid fa-id-card"></i>
-                        <span>Daftar Alamat</span>
                     </a>
                 </li>
                 <li>
@@ -93,61 +87,8 @@
     </div>
 
     <script src="script/script.js"></script>
-    <script>
-        const profileToggleBtn = document.getElementById('profileToggleBtn');
-        const profileDropdown = document.getElementById('profileDropdown');
-
-        profileToggleBtn.addEventListener('click', () => {
-            profileDropdown.classList.toggle('show');
-            profileToggleBtn.classList.toggle('active');
-        });
-
-        function loadFavorites() {
-            let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
-            const grid = document.getElementById('favoritesGrid');
-            grid.innerHTML = '';
-
-            if (favs.length === 0) {
-                grid.style.display = 'block';
-                grid.innerHTML = `
-                    <div class="content-card">
-                        <div class="empty-state-box">
-                            <i class="fa-solid fa-heart empty-heart-icon"></i>
-                            <p>Belum ada produk favorit</p>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.style.display = 'grid';
-
-            favs.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'fav-card';
-                card.innerHTML = `
-                    <div class="fav-img-wrapper">
-                        ${item.img ? `<img src="${item.img}" alt="${item.name}">` : `<img src="assets/LogoCircle.png" alt="${item.name}">`}
-                        <div class="fav-heart-btn" onclick="removeFavorite('${item.id}')">
-                            <i class="fa-solid fa-heart red-heart-icon"></i>
-                        </div>
-                    </div>
-                    <h3 class="fav-title">${item.name}</h3>
-                    <span class="fav-price">${item.price}</span>
-                    <a href="detailProduk.html" class="fav-btn">Lihat Produk</a>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function removeFavorite(id) {
-            let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
-            favs = favs.filter(item => item.id !== id);
-            localStorage.setItem('favorites', JSON.stringify(favs));
-            loadFavorites();
-        }
-
-        document.addEventListener('DOMContentLoaded', loadFavorites);
-    </script>
+    <script src="script/account.js"></script>
 </body>
 </html>
+
+

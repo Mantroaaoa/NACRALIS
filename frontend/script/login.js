@@ -105,3 +105,45 @@ document.getElementById('goToLogin').addEventListener('click', e => {
     e.preventDefault();
     goToLogin();
 });
+
+// ── Redirect if already logged in ────────────────────────────────────────────
+if (localStorage.getItem('nacralisUser')) {
+    window.location.href = 'index.html';
+}
+
+// ── Login submit ─────────────────────────────────────────────────────────────
+document.getElementById('loginSubmitBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+
+    if (!email || !password) {
+        alert('Mohon isi email dan password.');
+        return;
+    }
+
+    // Save session
+    localStorage.setItem('nacralisUser', JSON.stringify({ email, loginAt: Date.now() }));
+    window.location.href = 'index.html';
+});
+
+// ── Sign Up submit ────────────────────────────────────────────────────────────
+document.getElementById('signupSubmitBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value.trim();
+    const confirm  = document.getElementById('signupConfirm').value.trim();
+
+    if (!email || !password || !confirm) {
+        alert('Mohon isi semua kolom.');
+        return;
+    }
+    if (password !== confirm) {
+        alert('Password dan konfirmasi password tidak cocok.');
+        return;
+    }
+
+    // Save session
+    localStorage.setItem('nacralisUser', JSON.stringify({ email, loginAt: Date.now() }));
+    window.location.href = 'index.html';
+});

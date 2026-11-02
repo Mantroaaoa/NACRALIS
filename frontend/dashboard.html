@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -35,12 +35,6 @@
                     <a href="favorit.html" class="sidebar-menu-item">
                         <i class="fa-solid fa-heart"></i>
                         <span>Favorit</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="daftarAlamat.html" class="sidebar-menu-item">
-                        <i class="fa-solid fa-id-card"></i>
-                        <span>Daftar Alamat</span>
                     </a>
                 </li>
                 <li>
@@ -134,35 +128,8 @@
             </section>
         </main>
     </div>
-
-    <script>
-        const profileToggleBtn = document.getElementById('profileToggleBtn');
-        const profileDropdown = document.getElementById('profileDropdown');
-
-        profileToggleBtn.addEventListener('click', () => {
-            profileDropdown.classList.toggle('show');
-            profileToggleBtn.classList.toggle('active');
-        });
-
-        const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
-        const favStat = document.getElementById('favStatCount');
-        if (favStat) {
-            favStat.innerText = favs.length;
-        }
-
-        const defaultReviews = [
-            { id: 'rev-1', productName: 'Kalung Kerang', rating: 5, date: '10 September 2026', comment: 'Desainnya cantik dan detail kerangnya sangat halus. Pengiriman juga rapi.' },
-            { id: 'rev-2', productName: 'Gelang Kerang', rating: 4, date: '10 September 2026', comment: 'Nyaman dipakai sehari-hari, warnanya sesuai foto produk.' }
-        ];
-        let reviews = JSON.parse(localStorage.getItem('user_reviews') || 'null');
-        if (!reviews) {
-            reviews = defaultReviews;
-            localStorage.setItem('user_reviews', JSON.stringify(reviews));
-        }
-        const reviewStat = document.getElementById('reviewStatCount');
-        if (reviewStat) {
-            reviewStat.innerText = reviews.length;
-        }
-    </script>
+    <script src="script/account.js"></script>
 </body>
 </html>
+
+

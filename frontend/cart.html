@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <nav>
+        <img src="assets/LogoBlue.png" class="navLogo navLeft" alt="NACRALIS">
+        <ul class="navMid">
+            <li class="navItem"><a class="navLink" href="index.html#home">Home</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#product">Product</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#about">About Us</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#review">Review</a></li>
+            <li class="navItem"><a class="navLink" href="contactUs.html">Contack</a></li>
+        </ul>
+        <ul class="navRight">
+            <li class="navItem"><a class="navLogin" href="login.html">Login</a></li>
+            <li class="navItem"><a class="navContact blueButton" href="contactUs.html">Contact <i class="fas fa-arrow-right"></i></a></li>
+        </ul>
+    </nav>
+
+    <section class="cart">
+        <h1 class="cartTitle">My Shopping Cart</h1>
+        <div class="cartGrid">
+            <div class="cartLeft">
+                <div class="cartLeftTop">
+                    <h5 class="yourOrderTag">Your Order (<span class="orderCount">0</span>)</h5>
+                    <button type="button" class="removeBtn" id="removeAllBtn">Remove</button>
+                </div>
+                <div class="emptyCart" id="emptyCart" style="display: none;">
+                    <i class="fa-solid fa-cart-shopping emptyCartIcon"></i>
+                    <p class="emptyCartText">Keranjang belanja Anda kosong</p>
+                    <a href="index.html#product" class="emptyCartBtn">Belanja Sekarang</a>
+                </div>
+                <div class="cartCardGrid" id="cartCardList">
+                    <!-- Items rendered by JS from localStorage -->
+                </div>
+            </div>
+            <div class="cartRight">
+                <div class="orderSummaryCard">
+                    <h2 class="cardRightTitle">Order Summary</h2>
+                    <hr class="summaryDivider">
+                    <div class="cardRightResi">
+                        <div class="resiItem">
+                            <span class="resiTitle">Subtotal(<span class="orderCount">0</span> item)</span>
+                            <h5 class="subtotalPrice" id="subtotalVal">Rp 0</h5>
+                        </div>
+                        <div class="resiItem">
+                            <span class="resiTitle">Delivery Charges</span>
+                            <h5 class="deliveryC">Free</h5>
+                        </div>
+                        <div class="resiItem">
+                            <span class="resiTitle">Order Total</span>
+                            <h5 class="orderTotalPrice" id="orderTotalVal">Rp 0</h5>
+                        </div>
+                    </div>
+                    <hr class="summaryDivider">
+                    <div class="totalPayment">
+                        <h1>Total Payment</h1>
+                        <h4 id="totalPaymentVal">Rp 0</h4>
+                    </div>
+                </div>
+                <button type="button" class="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footerTop">
+            <div class="footerLeft">
+                <h1 class="footerLinkTitle contactLeftTitle">Contact</h1>
+                <ul class="contactList">
+                    <li class="contactItem contactNo"><i class="fas fa-phone"></i> 087685742645</li>
+                    <li class="contactItem contactMail"><i class="fas fa-envelope"></i> <a href="mailto:Blind@gmail.com" class="footerEmailLink">Blind@gmail.com</a></li>
+                    <li class="contactItem contactLocation"><i class="fas fa-location-dot"></i> Jl. Tukad Citarum 2, Renon,<br>Denpasar Timur</li>
+                </ul>
+            </div>
+            <div class="footerRight">
+                <ul class="footerRightMenu">
+                    <h1 class="footerLinkTitle">Menu</h1>
+                    <li><a class="footerRightLink" href="index.html#home">Home</a></li>
+                    <li><a class="footerRightLink" href="index.html#product">Product</a></li>
+                    <li><a class="footerRightLink" href="index.html#about">About Us</a></li>
+                    <li><a class="footerRightLink" href="#">Why Choose Us</a></li>
+                    <li><a class="footerRightLink" href="index.html#review">Testimonials</a></li>
+                    <li><a class="footerRightLink" href="contactUs.html">Contact</a></li>
+                </ul>
+                <ul class="footerRightLegal">
+                    <h1 class="footerLinkTitle">Legal</h1>
+                    <li><a class="footerRightLink" href="po&too.html#po">Privacy Policy</a></li>
+                    <li><a class="footerRightLink" href="po&too.html#too">Terms of Office</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footerLine">
+        <div class="footerBottom">
+            <span class="footerCopyright">Copyright © 2026 BLIND</span>
+            <ul class="footerSosmed">
+                <li><a class="footerSosmedLink tiktok" href="#"><i class="fa-brands fa-tiktok"></i></a></li>
+                <li><a class="footerSosmedLink instagram" href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a class="footerSosmedLink youtube" href="#"><i class="fa-brands fa-youtube"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const WA_NUMBER  = '085792571057';
+        const ITEM_PRICE = 10000;
+
+        // ── Read & save cart ────────────────────────────────────────────────────
+        function getCart() {
+            return JSON.parse(localStorage.getItem('nacralisCart') || '[]');
+        }
+        function saveCart(cart) {
+            localStorage.setItem('nacralisCart', JSON.stringify(cart));
+        }
+
+        // ── Render all cart items ───────────────────────────────────────────────
+        function renderCart() {
+            const cart       = getCart();
+            const listEl     = document.getElementById('cartCardList');
+            const emptyEl    = document.getElementById('emptyCart');
+            const checkoutBtn = document.querySelector('.checkoutBtn');
+
+            listEl.innerHTML = '';
+
+            if (cart.length === 0) {
+                if (emptyEl) emptyEl.style.display = 'flex';
+                if (checkoutBtn) { checkoutBtn.disabled = true; checkoutBtn.style.opacity = '0.6'; checkoutBtn.style.cursor = 'not-allowed'; }
+                updateSummary(cart);
+                return;
+            }
+
+            if (emptyEl) emptyEl.style.display = 'none';
+            if (checkoutBtn) { checkoutBtn.disabled = false; checkoutBtn.style.opacity = '1'; checkoutBtn.style.cursor = 'pointer'; }
+
+            cart.forEach((item, index) => {
+                const qty      = item.qty || 1;
+                const subtotal = qty * ITEM_PRICE;
+                const imgSrc   = item.img || '';
+
+                const card = document.createElement('div');
+                card.className = 'cartCard';
+                card.dataset.index = index;
+                card.innerHTML = `
+                    <button type="button" class="deleteCard" data-index="${index}">x</button>
+                    <div class="cardLeft">
+                        <div class="cardImg" style="background-image:url('${imgSrc}'); background-size:cover; background-position:center;">
+                            ${imgSrc ? '' : '<i class="fa-solid fa-image" style="font-size:28px;color:#ccc;"></i>'}
+                        </div>
+                    </div>
+                    <div class="cardRight">
+                        <div class="cardRightTop">
+                            <h3 class="cardName">${item.name}</h3>
+                            <span class="cardSize">Color: ${item.color}</span>
+                            <span class="cardCategory">Category: Gelang</span>
+                        </div>
+                        <div class="cardRightBottom">
+                            <div class="cardQtyContainer">
+                                <span class="qtyLabel">Quantity:</span>
+                                <div class="cardQty">
+                                    <button type="button" class="qtyBtn qtyPlus" data-index="${index}">+</button>
+                                    <span class="qtyNum">${qty < 10 ? '0' + qty : qty}</span>
+                                    <button type="button" class="qtyBtn qtyMinus" data-index="${index}">-</button>
+                                </div>
+                            </div>
+                            <h4 class="cardPrice">Rp ${subtotal.toLocaleString('id-ID')}</h4>
+                        </div>
+                    </div>`;
+                listEl.appendChild(card);
+            });
+
+            updateSummary(cart);
+        }
+
+        // ── Update order summary panel ──────────────────────────────────────────
+        function updateSummary(cart) {
+            cart = cart || getCart();
+            const totalQty = cart.reduce((s, i) => s + (i.qty || 1), 0);
+            const total    = cart.reduce((s, i) => s + (i.qty || 1) * ITEM_PRICE, 0);
+            const fmt      = 'Rp ' + total.toLocaleString('id-ID');
+
+            document.querySelectorAll('.orderCount').forEach(el => el.textContent = totalQty);
+            document.getElementById('subtotalVal').textContent    = fmt;
+            document.getElementById('orderTotalVal').textContent  = fmt;
+            document.getElementById('totalPaymentVal').textContent = fmt;
+        }
+
+        // ── Event delegation ────────────────────────────────────────────────────
+        document.addEventListener('click', function(e) {
+            const idx = parseInt(e.target.dataset.index);
+
+            if (e.target.classList.contains('qtyPlus')) {
+                const cart = getCart();
+                cart[idx].qty = (cart[idx].qty || 1) + 1;
+                saveCart(cart);
+                renderCart();
+
+            } else if (e.target.classList.contains('qtyMinus')) {
+                const cart = getCart();
+                if ((cart[idx].qty || 1) > 1) {
+                    cart[idx].qty = (cart[idx].qty || 1) - 1;
+                    saveCart(cart);
+                    renderCart();
+                }
+
+            } else if (e.target.classList.contains('deleteCard')) {
+                const cart = getCart();
+                cart.splice(idx, 1);
+                saveCart(cart);
+                renderCart();
+
+            } else if (e.target.id === 'removeAllBtn' || e.target.classList.contains('removeBtn')) {
+                saveCart([]);
+                renderCart();
+
+            } else if (e.target.classList.contains('checkoutBtn') || e.target.closest('.checkoutBtn')) {
+                // ── WhatsApp checkout ──
+                const cart = getCart();
+                if (cart.length === 0) return;
+
+                const lines = cart.map((item, i) =>
+                    `${i + 1}. *${item.name}*\n   🎨 Warna: ${item.color}\n   🔢 Qty: ${item.qty || 1}x\n   💰 Subtotal: Rp ${((item.qty||1)*ITEM_PRICE).toLocaleString('id-ID')}`
+                ).join('\n\n');
+
+                const total  = cart.reduce((s,i)=>s+(i.qty||1)*ITEM_PRICE,0);
+                const message =
+                    `Halo Nacralis! 👋\n\nSaya ingin memesan produk berikut:\n\n${lines}\n\n` +
+                    `━━━━━━━━━━━━━━━━\n💳 *Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*\n\nMohon konfirmasinya, terima kasih! 🙏`;
+
+                window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+            }
+        });
+
+        // ── Init on page load ───────────────────────────────────────────────────
+        renderCart();
+    </script>
+    <script src="script/navbar.js"></script>
+</body>
+</html>

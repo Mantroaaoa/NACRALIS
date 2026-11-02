@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalung Kerang - Detail Produk - NACRALIS</title>
+    <title>Gelang Kerang Warna - Detail Produk - NACRALIS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,52 +28,92 @@
         <div class="detail-main-grid">
             <div class="gallery-container">
                 <div class="main-image-box" id="mainImgBox">
-                    <img src="assets/LogoCrcle.png" alt="Kalung Kerang" id="mainProductImg">
+                    <img src="assets/gelangPinkCerah1.jpeg" alt="Gelang Kerang Warna" id="mainProductImg">
                 </div>
                 <div class="thumbnail-slider-row">
-                    <button class="thumb-arrow"><i class="fa-solid fa-chevron-left"></i></button>
-                    <div class="thumb-list">
-                        <div class="thumb-box active"><img src="assets/LogoCrcle.png" alt=""></div>
-                        <div class="thumb-box"><img src="assets/LogoCrcle.png" alt=""></div>
-                        <div class="thumb-box"><img src="assets/LogoCrcle.png" alt=""></div>
-                        <div class="thumb-box"><img src="assets/LogoCrcle.png" alt=""></div>
+                    <button class="thumb-arrow" id="thumbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="thumb-list" id="thumbList">
+                        <div class="thumb-box active" data-index="0"><img src="assets/gelangPinkCerah1.jpeg" alt=""></div>
+                        <div class="thumb-box" data-index="1"><img src="assets/gelangPinkCerah2.jpeg" alt=""></div>
                     </div>
-                    <button class="thumb-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button class="thumb-arrow" id="thumbNext"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
             </div>
 
             <div class="detail-info-col">
-                <span class="detail-tag">Kerang</span>
-                <h1 class="detail-title">Kalung Kerang</h1>
+                <span class="detail-tag">Gelang</span>
+                <h1 class="detail-title">Gelang Kerang Warna</h1>
                 <div class="detail-rating-summary">
                     <div class="stars">
-                        <i class="fa-solid fa-star empty"></i>
-                        <i class="fa-solid fa-star empty"></i>
-                        <i class="fa-solid fa-star empty"></i>
-                        <i class="fa-solid fa-star empty"></i>
-                        <i class="fa-solid fa-star empty"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
                     </div>
-                    <span>0 (Belum ada ulasan)</span>
+                    <span>4.7 (100 Review)</span>
                 </div>
-                <h2 class="detail-price-text">Rp 25.000,00</h2>
+                <h2 class="detail-price-text">Rp 10.000,00</h2>
                 <p class="detail-description">
-                    Perhiasan buatan tangan dengan aksen kerang alami yang dipilih secara teliti untuk memberikan kesan keindahan alami laut dan keanggunan yang elegan pada setiap penampilan Anda.
+                    Bawa kehangatan suasana pantai di setiap langkahmu. Gelang Kerang Nacralis memadukan kerang alami dan manik pastel yang trendi untuk menyempurnakan penampilan kasualmu sehari-hari.
                 </p>
 
-                <div class="size-selection-wrapper">
-                    <label>Size</label>
-                    <div class="size-options-grid" id="sizeSelector">
-                        <button class="size-btn active">XS</button>
-                        <button class="size-btn">S</button>
-                        <button class="size-btn">M</button>
-                        <button class="size-btn">L</button>
-                        <button class="size-btn">XL</button>
+                <div class="color-selection-wrapper">
+                    <label>Color</label>
+                    <div class="color-options-grid" id="colorSelector">
+                        <button type="button" class="color-btn active"
+                            data-color="#DF3C8E"
+                            data-name="Pink Cerah"
+                            data-img1="assets/gelangPinkCerah1.jpeg"
+                            data-img2="assets/gelangPinkCerah2.jpeg"
+                            style="background-color: #DF3C8E;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#F49DB8"
+                            data-name="Orange"
+                            data-img1="assets/gelangOrange1.jpeg"
+                            data-img2="assets/gelangOrange2.jpeg"
+                            style="background-color: #FF8C69;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#DD22BB"
+                            data-name="Pink Gelap"
+                            data-img1="assets/gelangPinkGelap1.jpeg"
+                            data-img2="assets/gelangPinkGelap2.jpeg"
+                            style="background-color: #DD22BB;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#9EA1E3"
+                            data-name="Ungu Cerah"
+                            data-img1="assets/gelangUngguCerah1.jpeg"
+                            data-img2="assets/gelangUngguCerah2.jpeg"
+                            style="background-color: #9EA1E3;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#82C8EA"
+                            data-name="Biru Muda"
+                            data-img1="assets/gelangBiru1.1.jpeg"
+                            data-img2="assets/gelangBiru1.2.jpeg"
+                            style="background-color: #82C8EA;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#7EFCF1"
+                            data-name="Biru Tosca"
+                            data-img1="assets/gelangBiru2.1.jpeg"
+                            data-img2="assets/gelangBiru2.2.jpeg"
+                            style="background-color: #7EFCF1;"></button>
+                        <button type="button" class="color-btn"
+                            data-color="#E2DE72"
+                            data-name="Kuning"
+                            data-img1="assets/gelangKuning1.jpeg"
+                            data-img2="assets/gelangKuning2.jpeg"
+                            style="background-color: #E2DE72;"></button>
                     </div>
+                    <p id="selectedColorLabel" style="margin-top:8px; font-size:13px; color:#555; font-weight:500;">Warna dipilih: <strong>Pink Cerah</strong></p>
                 </div>
 
                 <div class="buy-actions-row">
-                    <button class="btn-buy-now-large">Buy</button>
-                    <button class="btn-cart-outline"><i class="fa-solid fa-cart-shopping"></i></button>
+                    <button class="btn-buy-now-large" id="btnBuy">Buy</button>
+                    <button class="btn-cart-outline" id="btnCart"><i class="fa-solid fa-cart-shopping"></i></button>
+                </div>
+                <!-- Toast Notification -->
+                <div id="cartToast" style="display:none; margin-top:10px; padding:10px 16px; background:#1a7a5e; color:#fff; border-radius:8px; font-size:13px; font-weight:500; animation: fadeInToast 0.3s ease;">
+                    ✓ Produk berhasil ditambahkan ke keranjang!
                 </div>
 
                 <div class="policy-info-grid">
@@ -243,15 +283,127 @@
         </div>
     </footer>
 
+    <style>
+        @keyframes fadeInToast {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
     <script>
-        // Size selector interaction
-        const sizeBtns = document.querySelectorAll('.size-btn');
-        sizeBtns.forEach(btn => {
+        // ── Colour map ──────────────────────────────────────────────────────────
+        const colorBtns       = document.querySelectorAll('.color-btn');
+        const mainImg         = document.getElementById('mainProductImg');
+        const thumbList       = document.getElementById('thumbList');
+        const selectedLbl     = document.getElementById('selectedColorLabel');
+
+        let currentImages     = ['assets/gelangPinkCerah1.jpeg', 'assets/gelangPinkCerah2.jpeg'];
+        let activeThumbIndex  = 0;
+
+        function updateThumbnails(img1, img2) {
+            currentImages = [img1, img2];
+            activeThumbIndex = 0;
+            thumbList.innerHTML = '';
+
+            [img1, img2].forEach((src, i) => {
+                const div = document.createElement('div');
+                div.className = 'thumb-box' + (i === 0 ? ' active' : '');
+                div.dataset.index = i;
+                div.innerHTML = `<img src="${src}" alt="">`;
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('.thumb-box').forEach(t => t.classList.remove('active'));
+                    div.classList.add('active');
+                    mainImg.src = src;
+                    activeThumbIndex = i;
+                });
+                thumbList.appendChild(div);
+            });
+
+            mainImg.src = img1;
+        }
+
+        colorBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                sizeBtns.forEach(b => b.classList.remove('active'));
+                colorBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+
+                const img1 = btn.dataset.img1;
+                const img2 = btn.dataset.img2;
+                const name = btn.dataset.name;
+
+                updateThumbnails(img1, img2);
+                selectedLbl.innerHTML = `Warna dipilih: <strong>${name}</strong>`;
             });
         });
+
+        // Thumbnail arrow navigation
+        document.getElementById('thumbPrev').addEventListener('click', () => {
+            if (activeThumbIndex > 0) {
+                activeThumbIndex--;
+                const boxes = document.querySelectorAll('.thumb-box');
+                boxes.forEach(t => t.classList.remove('active'));
+                boxes[activeThumbIndex].classList.add('active');
+                mainImg.src = currentImages[activeThumbIndex];
+            }
+        });
+        document.getElementById('thumbNext').addEventListener('click', () => {
+            if (activeThumbIndex < currentImages.length - 1) {
+                activeThumbIndex++;
+                const boxes = document.querySelectorAll('.thumb-box');
+                boxes.forEach(t => t.classList.remove('active'));
+                boxes[activeThumbIndex].classList.add('active');
+                mainImg.src = currentImages[activeThumbIndex];
+            }
+        });
+
+        // ── Buy → WhatsApp ──────────────────────────────────────────────────────
+        document.getElementById('btnBuy').addEventListener('click', () => {
+            const activeBtn  = document.querySelector('.color-btn.active');
+            const colorName  = activeBtn ? activeBtn.dataset.name : 'tidak dipilih';
+            const productName = 'Gelang Kerang Warna';
+            const price       = 'Rp 10.000,00';
+            const waNumber    = '085792571057';
+
+            const message = `Halo Nacralis! 👋\n\nSaya ingin memesan produk berikut:\n\n🛍️ *Produk*: ${productName}\n🎨 *Warna*: ${colorName}\n💰 *Harga*: ${price}\n\nMohon konfirmasinya, terima kasih! 🙏`;
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        });
+
+        // ── Cart button ─────────────────────────────────────────────────────────
+        document.getElementById('btnCart').addEventListener('click', () => {
+            const activeBtn  = document.querySelector('.color-btn.active');
+            const colorName  = activeBtn ? activeBtn.dataset.name : 'tidak dipilih';
+
+            // Store in localStorage
+            const cart = JSON.parse(localStorage.getItem('nacralisCart') || '[]');
+            const item = {
+                name: 'Gelang Kerang Warna',
+                color: colorName,
+                price: 10000,
+                img: activeBtn ? activeBtn.dataset.img1 : 'assets/gelangPinkCerah1.jpeg',
+                qty: 1
+            };
+
+            const existing = cart.find(c => c.name === item.name && c.color === item.color);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push(item);
+            }
+            localStorage.setItem('nacralisCart', JSON.stringify(cart));
+
+            // Show toast
+            const toast = document.getElementById('cartToast');
+            toast.style.display = 'block';
+            toast.style.animation = 'none';
+            void toast.offsetWidth; // reflow
+            toast.style.animation = 'fadeInToast 0.3s ease';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        });
+
+        // Init thumbnails click on page load
+        updateThumbnails('assets/gelangPinkCerah1.jpeg', 'assets/gelangPinkCerah2.jpeg');
     </script>
+    <script src="script/navbar.js"></script>
 </body>
 </html>
+

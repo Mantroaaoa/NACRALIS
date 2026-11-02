@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -35,12 +35,6 @@
                     <a href="favorit.html" class="sidebar-menu-item">
                         <i class="fa-solid fa-heart"></i>
                         <span>Favorit</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="daftarAlamat.html" class="sidebar-menu-item">
-                        <i class="fa-solid fa-id-card"></i>
-                        <span>Daftar Alamat</span>
                     </a>
                 </li>
                 <li>
@@ -95,8 +89,8 @@
                     </div>
                 </div>
                 <div class="user-main-info">
-                    <h2>Nyoman Dharmantra</h2>
-                    <p>dharmantran@gmail.com</p>
+                    <h2>&nbsp;</h2>
+                    <p>&nbsp;</p>
                 </div>
             </section>
 
@@ -108,26 +102,26 @@
                         <i class="fa-regular fa-pen-to-square"></i>
                     </button>
                 </div>
-                <div class="info-grid">
+                <div class="info-grid" id="personalInfoGrid">
                     <div class="info-item">
                         <span class="info-label">First Name</span>
-                        <span class="info-value">Nyoman</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Last Name</span>
-                        <span class="info-value">Dharmantra</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Date of Birth</span>
-                        <span class="info-value">04 - 08 - 2010</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Email Adress</span>
-                        <span class="info-value">dharmantran@gmail.com</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Phone Number</span>
-                        <span class="info-value">0857-9257-1057</span>
+                        <span class="info-value">—</span>
                     </div>
                 </div>
             </section>
@@ -140,32 +134,24 @@
                         <i class="fa-regular fa-pen-to-square"></i>
                     </button>
                 </div>
-                <div class="info-grid">
+                <div class="info-grid" id="addressGrid">
                     <div class="info-item">
                         <span class="info-label">Country</span>
-                        <span class="info-value">Indonesia</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">City</span>
-                        <span class="info-value">Badung, Abiansemal</span>
+                        <span class="info-value">—</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Full Adress</span>
-                        <span class="info-value">Jl. Cempaka 2, No.1</span>
+                        <span class="info-value">—</span>
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <script>
-        const profileToggleBtn = document.getElementById('profileToggleBtn');
-        const profileDropdown = document.getElementById('profileDropdown');
-
-        profileToggleBtn.addEventListener('click', () => {
-            profileDropdown.classList.toggle('show');
-            profileToggleBtn.classList.toggle('active');
-        });
-    </script>
+    <script src="script/account.js"></script>
 </body>
 </html>

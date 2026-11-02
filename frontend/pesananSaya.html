@@ -38,12 +38,6 @@
                     </a>
                 </li>
                 <li>
-                    <a href="daftarAlamat.html" class="sidebar-menu-item">
-                        <i class="fa-solid fa-id-card"></i>
-                        <span>Daftar Alamat</span>
-                    </a>
-                </li>
-                <li>
                     <a href="ulasanSaya.html" class="sidebar-menu-item">
                         <i class="fa-solid fa-comment-dots"></i>
                         <span>Ulasan Saya</span>
@@ -88,29 +82,13 @@
             <h1 class="page-title">Pesanan Saya</h1>
 
             <section class="content-card">
-                <ul class="orders-tabs">
-                    <li><a href="#" class="tab-item active">Semua Pesanan</a></li>
-                    <li><a href="#" class="tab-item">Diproses</a></li>
-                    <li><a href="#" class="tab-item">Dikirim</a></li>
-                    <li><a href="#" class="tab-item">Selesai</a></li>
-                </ul>
-
-                <div class="empty-state-box">
-                    <i class="fa-solid fa-basket-shopping"></i>
-                    <p>Belum ada pesanan</p>
-                </div>
+                <h3 style="font-size:16px;font-weight:600;color:#1a7a5e;margin-bottom:18px;">Semua Pesanan</h3>
+                <div id="orderListContainer"></div>
             </section>
         </main>
     </div>
-
-    <script>
-        const profileToggleBtn = document.getElementById('profileToggleBtn');
-        const profileDropdown = document.getElementById('profileDropdown');
-
-        profileToggleBtn.addEventListener('click', () => {
-            profileDropdown.classList.toggle('show');
-            profileToggleBtn.classList.toggle('active');
-        });
-    </script>
+    <script src="script/account.js"></script>
 </body>
 </html>
+
+
