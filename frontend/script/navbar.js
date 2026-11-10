@@ -1,17 +1,12 @@
-/**
- * navbar.js — Reusable navbar auth state handler
- * Checks localStorage for "nacralisUser".
- * If logged in  → replaces Login button with profile icon + cart icon.
- * If logged out → shows Login button as usual.
- */
+
 (function () {
     const user = JSON.parse(localStorage.getItem('nacralisUser') || 'null');
 
-    // Find the navRight list — works for any page
+    
     const navRight = document.querySelector('.navRight');
     if (!navRight) return;
 
-    // Find the Login <li> — it contains an anchor with class "navLogin"
+    
     const loginLi = navRight.querySelector('li:has(.navLogin)') ||
                     Array.from(navRight.querySelectorAll('li'))
                          .find(li => li.querySelector('.navLogin'));
@@ -19,16 +14,16 @@
     if (!loginLi) return;
 
     if (user) {
-        // ── Logged in: swap Login with profile + cart icons ──────────────────
-        loginLi.remove();   // remove the Login li
+        
+        loginLi.remove();   
 
-        // Cart badge count
+        
         function getCartCount() {
             const cart = JSON.parse(localStorage.getItem('nacralisCart') || '[]');
             return cart.reduce((s, i) => s + (i.qty || 1), 0);
         }
 
-        // Cart icon li
+        
         const cartLi = document.createElement('li');
         cartLi.className = 'navItem navCartItem';
         cartLi.innerHTML = `
@@ -49,7 +44,7 @@
             </a>`;
         navRight.insertBefore(cartLi, navRight.querySelector('li'));
 
-        // Update badge
+        
         function updateBadge() {
             const count = getCartCount();
             const badge = document.getElementById('navCartBadge');
@@ -60,19 +55,19 @@
         updateBadge();
         window.addEventListener('storage', updateBadge);
 
-        // Profile icon li with dropdown
+        
         const profileLi = document.createElement('li');
         profileLi.className = 'navItem navProfileItem';
         profileLi.style.position = 'relative';
 
-        // Get initials from saved profile (synced to login email)
+        
         const savedProfile = JSON.parse(localStorage.getItem('nacralisProfile') || 'null');
         const profileEmail = savedProfile ? savedProfile.email : (user.email || '');
         const fn = savedProfile ? (savedProfile.firstName || '') : '';
         const initials = ((fn || profileEmail || '?')[0]).toUpperCase();
         const photo = localStorage.getItem('nacralisProfilePhoto') || null;
 
-        // Build avatar style
+        
         const avatarPhotoStyle = photo
             ? `background-image:url(${photo});background-size:cover;background-position:center;background-color:transparent;`
             : `background:#b0b8c1;`;
@@ -126,11 +121,11 @@
                 </button>
             </div>`;
 
-        // Insert profile before Contact li (the last li)
+        
         const contactLi = navRight.querySelector('li:last-child');
         navRight.insertBefore(profileLi, contactLi);
 
-        // Toggle dropdown
+        
         const profileBtn  = profileLi.querySelector('#navProfileBtn');
         const dropdown    = profileLi.querySelector('#navProfileDropdown');
 
@@ -144,18 +139,18 @@
             if (dropdown) dropdown.style.display = 'none';
         });
 
-        // Hover highlight on dropdown links
+        
         dropdown.querySelectorAll('a, button').forEach(el => {
             el.addEventListener('mouseenter', () => el.style.background = '#f7f7f7');
             el.addEventListener('mouseleave', () => el.style.background = '');
         });
 
-        // Logout
+        
         profileLi.querySelector('#navLogoutBtn').addEventListener('click', () => {
             localStorage.removeItem('nacralisUser');
             window.location.href = 'index.html';
         });
 
     }
-    // else: user is not logged in → navbar stays unchanged (Login button visible)
+    
 })();

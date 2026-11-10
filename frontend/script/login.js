@@ -106,12 +106,10 @@ document.getElementById('goToLogin').addEventListener('click', e => {
     goToLogin();
 });
 
-// ── Redirect if already logged in ────────────────────────────────────────────
 if (localStorage.getItem('nacralisUser')) {
     window.location.href = 'index.html';
 }
 
-// ── Login submit ─────────────────────────────────────────────────────────────
 document.getElementById('loginSubmitBtn').addEventListener('click', function(e) {
     e.preventDefault();
     const email    = document.getElementById('loginEmail').value.trim();
@@ -122,12 +120,11 @@ document.getElementById('loginSubmitBtn').addEventListener('click', function(e) 
         return;
     }
 
-    // Save session
+    
     localStorage.setItem('nacralisUser', JSON.stringify({ email, loginAt: Date.now() }));
     window.location.href = 'index.html';
 });
 
-// ── Sign Up submit ────────────────────────────────────────────────────────────
 document.getElementById('signupSubmitBtn').addEventListener('click', function(e) {
     e.preventDefault();
     const email    = document.getElementById('signupEmail').value.trim();
@@ -143,7 +140,7 @@ document.getElementById('signupSubmitBtn').addEventListener('click', function(e)
         return;
     }
 
-    // Save session
+    
     localStorage.setItem('nacralisUser', JSON.stringify({ email, loginAt: Date.now() }));
     window.location.href = 'index.html';
 });

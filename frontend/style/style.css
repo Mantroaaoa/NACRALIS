@@ -56,12 +56,12 @@ nav.navScrolled .navLink{
 }
 .navRight{
     display: flex;
-    /* align-items: center; */
+    
     gap: 10px;
 }
 .navRight .fas{
     cursor: pointer;
-    /* background-color: rgb(0, 0, 0); */
+    
     padding: 10px 10px;
     border-radius: 50%;
     font-size: small;
@@ -72,9 +72,9 @@ nav.navScrolled .navLink{
     position: relative;
 }
 .navLogin{
-    /* background-color: rgba(254, 254, 254, 0.292); */
+    
     color: #2A9D8F;
-    /* backdrop-filter: blur(10px); */
+    
     display: inline-block;
     border: 1px solid #2A9D8F;
     padding: 7px 23px ;
@@ -116,7 +116,7 @@ nav.navScrolled .navLogin{
 .navContact{
     background-color: #2A9D8F;
     color: rgb(255, 255, 255);
-    /* border: 1px solid black; */
+    
     padding: 1px 10px ;
     display: flex;
     align-items: center;
@@ -152,7 +152,6 @@ nav.navScrolled .navLogin{
 nav.navScrolled .navLink::after{
     background-color: rgb(48, 48, 48);
 }
-
 
 .heroSection{
     width: 100%;
@@ -305,16 +304,20 @@ nav.navScrolled .navLink::after{
     width: 100%;
 }
 .productTitleLeft{
-    width: 40%;
+    width: 50%;
 }
 .productTitleLeft h4{
     color: #8D8D8D;
     font-size: x-small;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
 }
 .productTitleLeft h1{
-    line-height: 60px;
-    font-weight: 600;
-    font-size: 250%;
+    line-height: 1.2;
+    font-weight: 700;
+    font-size: 230%;
+    white-space: nowrap;
 }
 .productTitleRight{
     align-self: self-end;
@@ -357,7 +360,7 @@ nav.navScrolled .navLink::after{
 .productModel{
     width: 100%;
     height: 200px;
-    /* background-color: #1a1a2e; */
+    
 }
 .productLogo{
     width: 10%;
@@ -379,11 +382,20 @@ nav.navScrolled .navLink::after{
     border-radius: 30px;
     padding: 5px 8px;
 }
-.fa-heart{
+.productCard .fa-heart,
+.productHeart {
     color: transparent;
-    -webkit-text-stroke-color: black;
-    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #64748b;
+    -webkit-text-stroke-width: 1.5px;
     cursor: pointer;
+    font-size: 1.25rem;
+    transition: transform 0.2s ease, color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
+}
+.productCard .fa-heart:hover,
+.productHeart:hover {
+    transform: scale(1.15);
+    color: rgba(230, 57, 70, 0.2);
+    -webkit-text-stroke-color: #e63946;
 }
 .productName{
     font-size: large;
@@ -411,10 +423,16 @@ nav.navScrolled .navLink::after{
     border-radius: 20px;
     font-size: small;
 }
-.productRedHeart{
-    color: red;
-    -webkit-text-stroke-width: 0px;
-    
+.productRedHeart {
+    color: #e63946 !important;
+    -webkit-text-stroke-width: 0px !important;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transform: scale(1.1);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+.productRedHeart:hover {
+    transform: scale(1.2);
 }
 .blueTitle{
     color: #2A9D8F;
@@ -438,10 +456,10 @@ nav.navScrolled .navLink::after{
     margin-right: 10%;
 }
 .aboutUsTitle{
-    font-size: 300%;
-    font-weight: 500;
+    font-size: 270%;
+    font-weight: 600;
     width: 95%;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 .aboutUsDesk{
     color: rgb(83, 83, 83);
@@ -466,7 +484,7 @@ nav.navScrolled .navLink::after{
 }
 .aboutUsBtn{
     width: auto;
-    /* align-self: center; */
+    
     display: inline-flex;
     color: white;
     text-decoration: none;
@@ -480,7 +498,7 @@ nav.navScrolled .navLink::after{
 }
 .contactUsBtn{
     width: auto;
-    /* align-self: center; */
+    
     display: inline-flex;
     color: #2A9D8F  ;
     text-decoration: none;
@@ -532,7 +550,9 @@ nav.navScrolled .navLink::after{
     margin-right: 3%;
 }
 .WCUTitle{
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 230%;
+    line-height: 1.25;
     width: 90%;
 }
 .WCUFAQ{
@@ -569,11 +589,9 @@ nav.navScrolled .navLink::after{
     transition: transform 0.3s ease;
 }
 
-
 .WCUItem.active .WCUCaret {
     transform: rotate(180deg);
 }
-
 
 .FAQAnswer {
     display: grid;
@@ -601,7 +619,6 @@ nav.navScrolled .navLink::after{
     margin-top: 1%;
 }
 
-
 .review {
     background-color: #f3f3f3; 
     padding: 80px 8%;
@@ -618,11 +635,11 @@ nav.navScrolled .navLink::after{
 }
 
 .reviewTitle {
-    font-size: 350%;
-    font-weight: 500;
+    font-size: 260%;
+    font-weight: 600;
     color: #111111;
-    line-height: 1.15;
-    max-width: 550px;
+    line-height: 1.25;
+    max-width: 520px;
 }
 
 .reviewTag {
@@ -642,25 +659,50 @@ nav.navScrolled .navLink::after{
     align-self: self-end;
 }
 
-
 .reviewGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
 }
 
-
 .reviewCard {
     background-color: #ffffff; 
-    padding: 32px 28px;
+    padding: 30px 26px;
     border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
+    border: 1.5px solid #f0f2f5;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s ease, 
+                border-color 0.3s ease;
+    cursor: default;
+    position: relative;
 }
 
+.reviewCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(42, 157, 143, 0.18);
+    border-color: rgba(42, 157, 143, 0.35);
+}
+
+.reviewCardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.reviewProductBadge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #1a7a5e;
+    background-color: #e8f5f1;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
 
 .reviewStar {
     color: #ffca28; 
@@ -669,12 +711,52 @@ nav.navScrolled .navLink::after{
     gap: 2px;
 }
 
+.reviewTextWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
 
 .reviewText {
     font-style: italic;
     font-size: 0.88rem;
-    color: #656565;
+    color: #555555;
     line-height: 1.6;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.reviewText.clamp-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reviewText.expanded {
+    display: block;
+    overflow: visible;
+}
+
+.btn-toggle-readmore {
+    background: none;
+    border: none;
+    color: #2A9D8F;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    padding: 6px 0 0 0;
+    margin-top: 6px;
+    align-self: flex-start;
+    display: inline-block;
+    text-decoration: underline;
+    font-family: inherit;
+    transition: color 0.2s ease;
+}
+
+.btn-toggle-readmore:hover {
+    color: #176149;
 }
 .reviewProfile {
     display: flex;
@@ -893,7 +975,7 @@ footer a{
 .missionRight{
     width: 40%;
     position: relative;
-    /* background-color: #111111; */
+    
 }
 .missionImg{
     object-fit: cover;
@@ -940,9 +1022,9 @@ footer a{
       grid-template-columns: 1fr;
       gap: 24px;
       margin-top: 8%;
-      /* display: flex; */
-      /* flex-direction: column; */
-      /* justify-content: space-around; */
+      
+      
+      
     }
     
     .contactUs{
@@ -2079,7 +2161,6 @@ footer a{
   cursor: pointer;
 }
 
-/* Rate Your Experience Modal Popup Styles (Image 2 design) */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -2104,10 +2185,17 @@ footer a{
   padding: 32px 28px;
   width: 90%;
   max-width: 440px;
+  box-sizing: border-box;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
   position: relative;
+}
+
+.modal-content-rate form {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .rate-modal-header {
@@ -2183,15 +2271,20 @@ footer a{
 }
 
 .rate-textarea {
-  width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  resize: vertical !important;
   padding: 14px 16px;
   border: 1.5px solid #2A9D8F;
   border-radius: 16px;
   font-size: 14px;
   outline: none;
-  min-height: 100px;
+  min-height: 110px;
+  max-height: 250px;
   font-family: inherit;
   color: #333;
+  display: block;
 }
 
 .rate-textarea:focus {
@@ -2200,6 +2293,7 @@ footer a{
 
 .btn-send-review {
   width: 100%;
+  box-sizing: border-box;
   background-color: #2A9D8F;
   color: #ffffff;
   border: none;
@@ -2216,7 +2310,6 @@ footer a{
   opacity: 0.92;
 }
 
-/* Product Detail Page Styles (Image 1 design) */
 .product-detail-section {
   padding: 110px 8% 60px 8%;
   max-width: 1300px;
@@ -2667,8 +2760,6 @@ footer a{
   }
 }
 
-
-
 .cart {
   width: 100%;
   max-width: 1200px;
@@ -2975,4 +3066,593 @@ footer a{
 }
 .emptyCartBtn:hover {
   background-color: #238579;
+}
+
+.review-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1.5px solid #f0f2f5;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s ease, 
+              border-color 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(42, 157, 143, 0.14);
+  border-color: rgba(42, 157, 143, 0.35);
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-product-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+}
+
+.review-stars-display {
+  color: #ffca28;
+  font-size: 14px;
+  display: flex;
+  gap: 2px;
+}
+
+.review-stars-display .empty {
+  color: #d1d5db;
+}
+
+.review-date-text {
+  font-size: 12px;
+  color: #8c8c8c;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.review-comment-text {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.review-comment-text.clamp-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-comment-text.expanded {
+  display: block;
+  overflow: visible;
+}
+
+.review-card-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-edit-review {
+  background-color: #e8f5f1;
+  color: #1a7a5e;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-edit-review:hover {
+  background-color: #d0eee6;
+  transform: scale(1.02);
+}
+
+.btn-delete-review {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-delete-review:hover {
+  background-color: #fecaca;
+  transform: scale(1.02);
+}
+
+.order-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1.5px solid #f0f2f5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(42, 157, 143, 0.12);
+  border-color: rgba(42, 157, 143, 0.3);
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0f2f5;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.order-id-badge {
+  font-weight: 700;
+  color: #1a7a5e;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-status-badge {
+  background-color: #e8f5f1;
+  color: #1a7a5e;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order-item-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: #f3f4f6;
+  border: 1px solid #eee;
+}
+
+.order-item-info {
+  flex: 1;
+}
+
+.order-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 4px 0;
+}
+
+.order-item-meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.order-item-price {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1a7a5e;
+}
+
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f0f2f5;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.order-total-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.order-total-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a7a5e;
+}
+
+@media (max-width: 1200px) {
+  nav {
+    width: 96%;
+  }
+  .navScrolled {
+    width: 85%;
+  }
+  .heroContainer {
+    padding: 0 3%;
+  }
+  .heroDesk {
+    width: 48%;
+    max-width: none;
+  }
+  .heroRight {
+    width: 50%;
+  }
+  .productCard {
+    width: 28%;
+  }
+  .aboutUsLeft {
+    width: 50%;
+  }
+  .aboutUsRight {
+    width: 45%;
+  }
+  .WCULeft, .WCURight {
+    width: 45%;
+  }
+  .reviewTitle {
+    font-size: 220%;
+  }
+  .contactText h1 {
+    width: 50%;
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  nav {
+    width: 96%;
+    padding: 10px 18px;
+  }
+  .navScrolled {
+    width: 90%;
+  }
+  .navMid {
+    gap: 10px;
+  }
+  .heroSection {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+  .heroContainer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    padding: 0 5%;
+  }
+  .heroDesk {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 0;
+    align-items: center;
+  }
+  .heroRight {
+    width: 80%;
+    justify-content: center;
+  }
+  .heroImg {
+    max-width: 480px;
+  }
+  .product-section {
+    padding: 6% 5%;
+  }
+  .productTitle {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .productTitleLeft {
+    width: 100%;
+  }
+  .productTitleLeft h1 {
+    font-size: 180%;
+    white-space: normal;
+  }
+  .productTitleRight {
+    width: 100%;
+    text-align: left;
+  }
+  .productGrid {
+    gap: 3%;
+  }
+  .productCard {
+    width: 44%;
+  }
+  .aboutUs {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5%;
+    gap: 30px;
+  }
+  .aboutUsLeft {
+    width: 100%;
+  }
+  .aboutUsTitle {
+    font-size: 220%;
+  }
+  .aboutUsDesk {
+    width: 100%;
+  }
+  .aboutUsRight {
+    width: 90%;
+  }
+  .WCU {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5%;
+    gap: 40px;
+  }
+  .WCULeft {
+    width: 80%;
+  }
+  .WCURight {
+    width: 100%;
+  }
+  .WCUTitle {
+    font-size: 190%;
+    width: 100%;
+  }
+  .reviewTitleBox {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .reviewTitle {
+    font-size: 200%;
+    max-width: 100%;
+  }
+  .reviewSubTitle {
+    max-width: 100%;
+  }
+  .reviewGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact {
+    height: auto;
+    min-height: 300px;
+    padding: 5%;
+  }
+  .contactText h1 {
+    width: 70%;
+    font-size: 2rem;
+  }
+  .footerTop {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .footerRight {
+    width: 100%;
+  }
+  .heroAboutTitle {
+    width: 90%;
+  }
+  .heroAboutSubtitle {
+    width: 90%;
+  }
+  .heroAboutImg {
+    width: 95%;
+    height: 50vh;
+  }
+  .missionAbout {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5%;
+  }
+  .missionLeft, .missionRight {
+    width: 100%;
+  }
+  .missionImg {
+    height: 45vh;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    top: 10px;
+    padding: 8px 14px;
+  }
+  .navMid {
+    display: none;
+  }
+  .navScrolled {
+    width: 94%;
+  }
+  .heroDesk p {
+    font-size: 14px;
+  }
+  .heroRight {
+    width: 90%;
+  }
+  .heroImg {
+    max-width: 340px;
+  }
+  .productCard {
+    width: 44%;
+  }
+  .aboutUsTitle {
+    font-size: 190%;
+  }
+  .WCUTitle {
+    font-size: 170%;
+  }
+  .WCUText {
+    font-size: 0.95rem;
+  }
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+  .reviewTitle {
+    font-size: 170%;
+  }
+  .contact {
+    width: 100%;
+    border-radius: 0;
+  }
+  .contactText h1 {
+    width: 90%;
+    font-size: 1.75rem;
+  }
+  .footerBottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .marqueeImg {
+    width: 14%;
+  }
+}
+
+@media (max-width: 576px) {
+  nav {
+    top: 8px;
+    padding: 8px 12px;
+  }
+  .navLogo {
+    width: 80px;
+  }
+  .navContact {
+    display: none;
+  }
+  .heroSection {
+    padding-top: 90px;
+    padding-bottom: 30px;
+  }
+  .heroDesk {
+    padding: 0 2%;
+  }
+  .heroRight {
+    width: 100%;
+  }
+  .heroImg {
+    max-width: 280px;
+  }
+  .product-section {
+    padding: 8% 4%;
+  }
+  .productTitleLeft h1 {
+    font-size: 150%;
+  }
+  .productGrid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .productCard {
+    width: 90%;
+  }
+  .aboutUs {
+    padding: 0 4%;
+  }
+  .aboutUsTitle {
+    font-size: 160%;
+  }
+  .aboutUsImg {
+    border-radius: 20px;
+  }
+  .WCU {
+    padding: 0 4%;
+  }
+  .WCULeft {
+    width: 100%;
+  }
+  .WCUTitle {
+    font-size: 150%;
+  }
+  .WCUText {
+    font-size: 0.88rem;
+  }
+  .review {
+    padding: 50px 5%;
+  }
+  .reviewTitle {
+    font-size: 145%;
+  }
+  .reviewCard {
+    padding: 20px 16px;
+  }
+  .contact {
+    padding: 4%;
+  }
+  .contactText h1 {
+    width: 100%;
+    font-size: 1.5rem;
+  }
+  .contactText p {
+    font-size: 13px;
+  }
+  footer {
+    padding: 6% 5%;
+  }
+  .footerRight {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .heroAboutImg {
+    height: 35vh;
+    border-radius: 16px;
+  }
+  .marqueeImg {
+    width: 18%;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroImg {
+    max-width: 240px;
+  }
+  .heroShopBtn {
+    padding: 10px 22px;
+    font-size: 13px;
+  }
+  .productCard {
+    width: 95%;
+  }
+  .aboutUsTitle {
+    font-size: 140%;
+  }
+  .WCUTitle {
+    font-size: 130%;
+  }
+  .reviewTitle {
+    font-size: 130%;
+  }
+  .reviewTag {
+    font-size: 1rem;
+  }
+  .contactText h1 {
+    font-size: 1.3rem;
+  }
+  .footerLinkTitle {
+    font-size: medium;
+  }
+  .navLogin {
+    padding: 6px 14px;
+    font-size: x-small;
+  }
 }

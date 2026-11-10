@@ -68,7 +68,7 @@
         <main class="main-content">
             <header class="top-navbar">
                 <div class="search-box">
-                    <input type="text" placeholder="Search...">
+                    <input type="text" placeholder="Cari gelang kerang...">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
                 <ul class="top-nav-links">
@@ -83,12 +83,17 @@
 
             <section class="content-card">
                 <h3 style="font-size:16px;font-weight:600;color:#1a7a5e;margin-bottom:18px;">Semua Pesanan</h3>
-                <div id="orderListContainer"></div>
+                <div id="orderListContainer">
+                    <div class="empty-state-box" style="padding: 60px 20px;">
+                        <i class="fa-solid fa-box-open" style="font-size:52px; color:#d1d5db; margin-bottom:4px;"></i>
+                        <p style="font-size:16px; font-weight:600; color:#555; margin:0;">Belum ada pesanan nih!</p>
+                        <p style="font-size:13px; color:#8c8c8c; margin:4px 0 20px 0;">Yuk, pilih gelang kerang favoritmu dan lakukan pembelian pertamamu.</p>
+                    </div>
+                </div>
             </section>
         </main>
     </div>
     <script src="script/account.js"></script>
 </body>
 </html>
-
 

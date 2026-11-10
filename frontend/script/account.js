@@ -1,24 +1,9 @@
-/**
- * account.js — Shared logic for all account/dashboard pages.
- *
- * Fixes:
- *  - Profile synced to current login email (resets if email mismatch)
- *  - Photo upload actually works (CSS order fixed)
- *  - Avatar default = solid grey, no gradient
- *  - Change Account clears profile + photo + user, redirects to login
- */
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   1.  Auth guard
-═══════════════════════════════════════════════════════════════════════════ */
 const nacralisUser = JSON.parse(localStorage.getItem('nacralisUser') || 'null');
 if (!nacralisUser) {
     window.location.href = 'login.html';
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   2.  Profile helpers  (synced to logged-in email)
-═══════════════════════════════════════════════════════════════════════════ */
 const PROFILE_KEY = 'nacralisProfile';
 const PHOTO_KEY   = 'nacralisProfilePhoto';
 
@@ -26,7 +11,6 @@ function getProfile() {
     const currentEmail = nacralisUser ? nacralisUser.email || '' : '';
     const stored = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
 
-    // ── If stored profile belongs to a DIFFERENT email, reset it ──────────
     if (stored && stored.email && stored.email !== currentEmail) {
         localStorage.removeItem(PROFILE_KEY);
         localStorage.removeItem(PHOTO_KEY);
@@ -34,7 +18,6 @@ function getProfile() {
         return stored;
     }
 
-    // Build fresh profile from login email
     const emailName = currentEmail.split('@')[0] || '';
     const parts     = emailName.split(/[._\-]/);
     const firstName = parts[0] ? capitalise(parts[0]) : '';
@@ -70,19 +53,14 @@ function savePhoto(base64) {
     localStorage.setItem(PHOTO_KEY, base64);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   3.  Avatar helper — solid grey default, photo if uploaded
-═══════════════════════════════════════════════════════════════════════════ */
 function applyAvatar(el, initials, sizePx) {
     if (!el) return;
     sizePx = sizePx || 14;
     const photo = getPhoto();
 
-    // Reset everything first
     el.style.cssText += ';background:none;';
 
     if (photo) {
-        // Show photo
         el.style.backgroundImage    = 'url(' + photo + ')';
         el.style.backgroundSize     = 'cover';
         el.style.backgroundPosition = 'center';
@@ -92,7 +70,6 @@ function applyAvatar(el, initials, sizePx) {
         el.style.justifyContent     = 'center';
         el.textContent              = '';
     } else {
-        // Show initials on solid grey
         el.style.backgroundImage    = 'none';
         el.style.backgroundColor    = '#b0b8c1';
         el.style.display            = 'flex';
@@ -105,26 +82,20 @@ function applyAvatar(el, initials, sizePx) {
     }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   4.  Sidebar — user info, dropdown, Change Account = logout
-═══════════════════════════════════════════════════════════════════════════ */
 (function renderSidebar() {
     const p           = getProfile();
     const displayName = (p.firstName + ' ' + p.lastName).trim() || p.email;
     const initials    = ((p.firstName || p.email || '?')[0]).toUpperCase();
 
-    // Text labels
     const nameEl  = document.querySelector('.profile-name');
     const emailEl = document.querySelector('.profile-email');
     if (nameEl)  nameEl.textContent  = displayName;
     if (emailEl) emailEl.textContent = p.email;
 
-    // Small sidebar avatars
     document.querySelectorAll('.profile-avatar-small, .avatar-small').forEach(av => {
         applyAvatar(av, initials, 14);
     });
 
-    // Dropdown toggle
     const toggleBtn = document.getElementById('profileToggleBtn');
     const dropdown  = document.getElementById('profileDropdown');
     if (toggleBtn && dropdown) {
@@ -140,7 +111,6 @@ function applyAvatar(el, initials, sizePx) {
             }
         });
 
-        // "Change Account" → logout
         dropdown.querySelectorAll('a.profile-menu-dropdown-item').forEach(link => {
             if (link.textContent.trim() === 'Change Account') {
                 link.addEventListener('click', e => {
@@ -155,9 +125,6 @@ function applyAvatar(el, initials, sizePx) {
     }
 })();
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   5.  My Profile page
-═══════════════════════════════════════════════════════════════════════════ */
 (function initProfilePage() {
     const pageTitle = document.querySelector('.page-title');
     if (!pageTitle || pageTitle.textContent.trim() !== 'My Profile') return;
@@ -166,7 +133,6 @@ function applyAvatar(el, initials, sizePx) {
     const headerEmail = document.querySelector('.user-main-info p');
     const avatarLarge = document.querySelector('.avatar-large');
 
-    // Ensure grid IDs
     document.querySelectorAll('.content-card').forEach(sec => {
         const title = sec.querySelector('h3')?.textContent?.trim();
         if (title === 'Personal Information') {
@@ -178,18 +144,15 @@ function applyAvatar(el, initials, sizePx) {
         }
     });
 
-    // ── Render ────────────────────────────────────────────────────────────
     function renderAll() {
         const pp       = getProfile();
         const fullName = (pp.firstName + ' ' + pp.lastName).trim() || pp.email;
         const initials = ((pp.firstName || pp.email || '?')[0]).toUpperCase();
 
-        // Header card
         if (headerName)  headerName.textContent  = fullName;
         if (headerEmail) headerEmail.textContent  = pp.email;
         applyAvatar(avatarLarge, initials, 28);
 
-        // Sidebar
         document.querySelectorAll('.profile-avatar-small, .avatar-small').forEach(av => {
             applyAvatar(av, initials, 14);
         });
@@ -198,7 +161,6 @@ function applyAvatar(el, initials, sizePx) {
         if (nameEl)  nameEl.textContent  = fullName;
         if (emailEl) emailEl.textContent  = pp.email;
 
-        // Personal info grid
         const pVals = {
             'First Name'   : pp.firstName || '—',
             'Last Name'    : pp.lastName  || '—',
@@ -212,7 +174,6 @@ function applyAvatar(el, initials, sizePx) {
             if (lbl && val && pVals[lbl] !== undefined) val.textContent = pVals[lbl];
         });
 
-        // Address grid
         const aVals = {
             'Country'    : pp.country || '—',
             'City'       : pp.city    || '—',
@@ -227,117 +188,67 @@ function applyAvatar(el, initials, sizePx) {
 
     renderAll();
 
-    // ── Photo upload ──────────────────────────────────────────────────────
     const cameraBadge = document.querySelector('.camera-badge');
     if (cameraBadge && avatarLarge) {
         const fileInput = document.createElement('input');
-        fileInput.type    = 'file';
-        fileInput.accept  = 'image/*';
+        fileInput.type   = 'file';
+        fileInput.accept = 'image/*';
         fileInput.style.display = 'none';
         document.body.appendChild(fileInput);
 
-        cameraBadge.style.cursor = 'pointer';
-        cameraBadge.title        = 'Ganti foto profil';
         cameraBadge.addEventListener('click', () => fileInput.click());
-
         fileInput.addEventListener('change', () => {
             const file = fileInput.files[0];
             if (!file) return;
-
-            // Compress to max 200KB via canvas before storing
-            const img = new Image();
-            const url = URL.createObjectURL(file);
-            img.onload = () => {
-                URL.revokeObjectURL(url);
-                const maxPx  = 400;
-                const ratio  = Math.min(maxPx / img.width, maxPx / img.height, 1);
-                const canvas = document.createElement('canvas');
-                canvas.width  = img.width  * ratio;
-                canvas.height = img.height * ratio;
-                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                const base64 = canvas.toDataURL('image/jpeg', 0.75);
-                savePhoto(base64);
-                renderAll();    // immediately shows the photo
+            const reader = new FileReader();
+            reader.onload = e => {
+                savePhoto(e.target.result);
+                renderAll();
             };
-            img.src = url;
-            fileInput.value = '';
+            reader.readAsDataURL(file);
         });
     }
 
-    // ── Edit modal ────────────────────────────────────────────────────────
-    function fieldHtml(label, id, value, type) {
-        type = type || 'text';
-        return '<div style="margin-bottom:14px;">' +
-            '<label style="display:block;font-size:12px;color:#888;margin-bottom:4px;">' + label + '</label>' +
-            '<input id="' + id + '" type="' + type + '" value="' + (value || '') + '" ' +
-            'style="width:100%;padding:9px 12px;border:1.5px solid #ddd;border-radius:8px;' +
-            'font-size:14px;font-family:Poppins,sans-serif;box-sizing:border-box;' +
-            'outline:none;transition:border 0.2s;"' +
-            ' onfocus="this.style.borderColor=\'#1a7a5e\'" onblur="this.style.borderColor=\'#ddd\'">' +
-            '</div>';
-    }
-
-    function openModal(html, onSave) {
-        const overlay = document.createElement('div');
-        overlay.style.cssText =
-            'position:fixed;inset:0;background:rgba(0,0,0,0.45);' +
-            'display:flex;align-items:center;justify-content:center;z-index:9999;';
-        overlay.innerHTML =
-            '<div style="background:#fff;border-radius:16px;padding:32px;' +
-            'min-width:340px;max-width:500px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.2);">' +
-            '<h3 style="margin:0 0 20px;font-size:18px;color:#1a7a5e;">Edit Informasi</h3>' +
-            '<div id="mf">' + html + '</div>' +
-            '<div style="display:flex;gap:10px;margin-top:24px;justify-content:flex-end;">' +
-            '<button id="mCancel" style="padding:9px 20px;border:1.5px solid #ccc;border-radius:8px;' +
-            'background:#fff;cursor:pointer;font-size:14px;">Batal</button>' +
-            '<button id="mSave" style="padding:9px 24px;background:#1a7a5e;color:#fff;' +
-            'border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;">Simpan</button>' +
-            '</div></div>';
-        document.body.appendChild(overlay);
-        overlay.querySelector('#mCancel').onclick = () => overlay.remove();
-        overlay.querySelector('#mSave').onclick   = () => { onSave(overlay); overlay.remove(); };
-        overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
-    }
-
-    document.querySelectorAll('.btn-edit').forEach((btn, i) => {
+    const editBtns = document.querySelectorAll('.btn-edit');
+    editBtns.forEach(btn => {
         btn.addEventListener('click', () => {
+            const card = btn.closest('.content-card');
+            if (!card) return;
+            const title = card.querySelector('h3')?.textContent?.trim();
             const pp = getProfile();
-            if (i === 0) {
-                const html =
-                    fieldHtml('First Name',    'ef_fn',  pp.firstName) +
-                    fieldHtml('Last Name',     'ef_ln',  pp.lastName)  +
-                    fieldHtml('Tanggal Lahir', 'ef_dob', pp.dob, 'date') +
-                    fieldHtml('Email',         'ef_em',  pp.email, 'email') +
-                    fieldHtml('Phone Number',  'ef_ph',  pp.phone);
-                openModal(html, overlay => {
-                    pp.firstName = overlay.querySelector('#ef_fn').value.trim();
-                    pp.lastName  = overlay.querySelector('#ef_ln').value.trim();
-                    pp.dob       = overlay.querySelector('#ef_dob').value.trim();
-                    pp.email     = overlay.querySelector('#ef_em').value.trim();
-                    pp.phone     = overlay.querySelector('#ef_ph').value.trim();
-                    saveProfile(pp);
-                    renderAll();
-                });
-            } else {
-                const html =
-                    fieldHtml('Country',      'ef_co', pp.country) +
-                    fieldHtml('City',         'ef_ci', pp.city)    +
-                    fieldHtml('Full Address', 'ef_ad', pp.address);
-                openModal(html, overlay => {
-                    pp.country = overlay.querySelector('#ef_co').value.trim();
-                    pp.city    = overlay.querySelector('#ef_ci').value.trim();
-                    pp.address = overlay.querySelector('#ef_ad').value.trim();
-                    saveProfile(pp);
-                    renderAll();
-                });
+
+            if (title === 'Personal Information') {
+                const fn = prompt('First Name:', pp.firstName || '');
+                if (fn === null) return;
+                const ln = prompt('Last Name:', pp.lastName || '');
+                if (ln === null) return;
+                const ph = prompt('Phone Number:', pp.phone || '');
+                if (ph === null) return;
+                const dob = prompt('Date of Birth (DD/MM/YYYY):', pp.dob || '');
+                if (dob === null) return;
+                pp.firstName = fn.trim();
+                pp.lastName  = ln.trim();
+                pp.phone     = ph.trim();
+                pp.dob       = dob.trim();
+                saveProfile(pp);
+                renderAll();
+            } else if (title === 'Adress' || title === 'Address') {
+                const country = prompt('Country:', pp.country || '');
+                if (country === null) return;
+                const city = prompt('City:', pp.city || '');
+                if (city === null) return;
+                const address = prompt('Full Address:', pp.address || '');
+                if (address === null) return;
+                pp.country = country.trim();
+                pp.city    = city.trim();
+                pp.address = address.trim();
+                saveProfile(pp);
+                renderAll();
             }
         });
     });
 })();
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   6.  Search box
-═══════════════════════════════════════════════════════════════════════════ */
 (function initSearch() {
     const inp  = document.querySelector('.search-box input');
     const icon = document.querySelector('.search-box .fa-magnifying-glass');
@@ -348,4 +259,123 @@ function applyAvatar(el, initials, sizePx) {
     }
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     if (icon) { icon.addEventListener('click', go); icon.style.cursor = 'pointer'; }
+})();
+
+(function initPesananSaya() {
+    const container = document.getElementById('orderListContainer');
+    if (!container) return;
+
+    function renderOrders() {
+        const orders = JSON.parse(localStorage.getItem('nacralisOrders') || '[]');
+        container.innerHTML = '';
+
+        if (orders.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state-box" style="padding: 60px 20px;">
+                    <i class="fa-solid fa-box-open" style="font-size:52px; color:#d1d5db; margin-bottom:4px;"></i>
+                    <p style="font-size:16px; font-weight:600; color:#555; margin:0;">Belum ada pesanan nih!</p>
+                    <p style="font-size:13px; color:#8c8c8c; margin:4px 0 20px 0;">Yuk, pilih gelang kerang favoritmu dan lakukan pembelian pertamamu.</p>
+                    <a href="index.html#product" style="display:inline-block; background:#2A9D8F; color:#fff; text-decoration:none; padding:10px 28px; border-radius:25px; font-size:14px; font-weight:600; transition:opacity 0.2s;">Belanja Sekarang</a>
+                </div>
+            `;
+            return;
+        }
+
+        orders.forEach(order => {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+
+            const itemsHtml = (order.items || []).map(item => `
+                <div class="order-item-row">
+                    <img src="${item.img || 'assets/gelangPinkCerah1.jpeg'}" class="order-item-thumb" alt="${item.name}">
+                    <div class="order-item-info">
+                        <h4 class="order-item-title">${item.name}</h4>
+                        <span class="order-item-meta">${item.color ? 'Warna: ' + item.color + ' • ' : ''}Jumlah: ${item.qty || 1}</span>
+                    </div>
+                    <div class="order-item-price">
+                        Rp ${((item.qty || 1) * (item.price || 10000)).toLocaleString('id-ID')}
+                    </div>
+                </div>
+            `).join('');
+
+            card.innerHTML = `
+                <div class="order-card-header">
+                    <div class="order-id-badge">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>${order.id}</span>
+                        <span style="font-size:12px; color:#888; font-weight:normal; margin-left:8px;">${order.date}</span>
+                    </div>
+                    <span class="order-status-badge">${order.status || 'Diproses'}</span>
+                </div>
+                <div class="order-card-body">
+                    ${itemsHtml}
+                </div>
+                <div class="order-card-footer">
+                    <span class="order-total-label">Total Pesanan:</span>
+                    <span class="order-total-amount">Rp ${(order.total || 0).toLocaleString('id-ID')}</span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    renderOrders();
+})();
+
+(function initDashboard() {
+    const statsGrid = document.querySelector('.dashboard-stats-grid');
+    if (!statsGrid) return;
+
+    const favs    = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const reviews = JSON.parse(localStorage.getItem('user_reviews') || '[]');
+    const orders  = JSON.parse(localStorage.getItem('nacralisOrders') || '[]');
+
+    const statCards = statsGrid.querySelectorAll('.stat-card');
+    if (statCards.length >= 3) {
+        const orderNumEl = statCards[0].querySelector('.stat-number');
+        if (orderNumEl) orderNumEl.textContent = orders.length;
+
+        const favNumEl = statCards[1].querySelector('.stat-number');
+        if (favNumEl) favNumEl.textContent = favs.length;
+
+        const revNumEl = statCards[2].querySelector('.stat-number');
+        if (revNumEl) revNumEl.textContent = reviews.length;
+    }
+
+    const contentCards = document.querySelectorAll('.content-card');
+    contentCards.forEach(sec => {
+        const titleEl = sec.querySelector('h3');
+        if (titleEl && titleEl.textContent.trim() === 'Pesanan Terbaru') {
+            const pEl = sec.querySelector('.empty-orders-text');
+            if (orders.length > 0) {
+                const latest = orders[0];
+                if (pEl) pEl.remove();
+
+                let orderPreview = sec.querySelector('.order-preview-box');
+                if (!orderPreview) {
+                    orderPreview = document.createElement('div');
+                    orderPreview.className = 'order-preview-box';
+                    sec.appendChild(orderPreview);
+                }
+                orderPreview.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #f0f2f5;">
+                        <div>
+                            <strong style="color:#1a7a5e; font-size:14px;">${latest.id}</strong>
+                            <div style="font-size:12px; color:#888;">${latest.date} • ${latest.items ? latest.items.length : 0} item</div>
+                        </div>
+                        <span style="background:#e8f5f1; color:#1a7a5e; font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600;">${latest.status || 'Diproses'}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px;">
+                        <span style="font-size:13px; color:#666;">Total: <strong style="color:#1a7a5e;">Rp ${(latest.total || 0).toLocaleString('id-ID')}</strong></span>
+                        <a href="pesananSaya.html" style="color:#2A9D8F; font-size:13px; font-weight:600; text-decoration:none;">Lihat Semua &rarr;</a>
+                    </div>
+                `;
+            } else if (!pEl) {
+                const emptyP = document.createElement('p');
+                emptyP.className = 'empty-orders-text';
+                emptyP.textContent = 'Belum ada pesanan terbaru nih. Yuk gas belanja!';
+                sec.appendChild(emptyP);
+            }
+        }
+    });
 })();
