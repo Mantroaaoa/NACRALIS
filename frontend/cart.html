@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -249,12 +249,12 @@
                 localStorage.setItem('nacralisOrders', JSON.stringify(orders));
 
                 const lines = cart.map((item, i) =>
-                    `${i + 1}. *${item.name}*\n   🎨 Warna: ${item.color}\n   🔢 Qty: ${item.qty || 1}x\n   💰 Subtotal: Rp ${((item.qty||1)*ITEM_PRICE).toLocaleString('id-ID')}`
+                    `${i + 1}. *${item.name}*\n   Warna: ${item.color}\n    Qty: ${item.qty || 1}x\n    Subtotal: Rp ${((item.qty||1)*ITEM_PRICE).toLocaleString('id-ID')}`
                 ).join('\n\n');
 
                 const message =
-                    `Halo Nacralis! 👋\n\nSaya ingin memesan produk berikut:\n\n${lines}\n\n` +
-                    `━━━━━━━━━━━━━━━━\n💳 *Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*\n\nMohon konfirmasinya, terima kasih! 🙏`;
+                    `Halo Nacralis! \n\nSaya ingin memesan produk berikut:\n\n${lines}\n\n` +
+                    `━━━━━━━━━━━━━━━━\n*Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*\n\nMohon konfirmasinya, terima kasih! `;
 
                 saveCart([]);
                 renderCart();

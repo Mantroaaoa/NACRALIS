@@ -275,7 +275,6 @@ function applyAvatar(el, initials, sizePx) {
                     <i class="fa-solid fa-box-open" style="font-size:52px; color:#d1d5db; margin-bottom:4px;"></i>
                     <p style="font-size:16px; font-weight:600; color:#555; margin:0;">Belum ada pesanan nih!</p>
                     <p style="font-size:13px; color:#8c8c8c; margin:4px 0 20px 0;">Yuk, pilih gelang kerang favoritmu dan lakukan pembelian pertamamu.</p>
-                    <a href="index.html#product" style="display:inline-block; background:#2A9D8F; color:#fff; text-decoration:none; padding:10px 28px; border-radius:25px; font-size:14px; font-weight:600; transition:opacity 0.2s;">Belanja Sekarang</a>
                 </div>
             `;
             return;
