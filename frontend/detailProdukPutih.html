@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelang Kerang - Detail Produk - NACRALIS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <nav>
+        <img src="assets/LogoBlue.png" class="navLogo navLeft" alt="Nacralis Logo">
+        <ul class="navMid">
+            <li class="navItem"><a class="navLink" href="index.html#home">Home</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#product">Product</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#about">About Us</a></li>
+            <li class="navItem"><a class="navLink" href="index.html#review">Review</a></li>
+        </ul>
+        <ul class="navRight">
+            <li class="navItem"><a class="navLogin" href="login.html">Login</a></li>
+            <li class="navItem"><a class="navContact blueButton" href="contactUs.html">Contact <i class="fas fa-arrow-right"></i></a></li>
+        </ul>
+    </nav>
+
+    <main class="product-detail-section">
+        <div class="detail-main-grid">
+            
+            <div class="gallery-container">
+                <div class="main-image-box" id="mainImgBox">
+                    <img src="assets/gelangKerangPutih1.1.jpeg" alt="Gelang Kerang" id="mainProductImg">
+                </div>
+                <div class="thumbnail-slider-row">
+                    <button class="thumb-arrow" id="thumbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="thumb-list" id="thumbList">
+                        <div class="thumb-box active" data-index="0">
+                            <img src="assets/gelangKerangPutih1.1.jpeg" alt="">
+                        </div>
+                        <div class="thumb-box" data-index="1">
+                            <img src="assets/gelangKerangPutih1.2.jpeg" alt="">
+                        </div>
+                    </div>
+                    <button class="thumb-arrow" id="thumbNext"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            
+            <div class="detail-info-col">
+                <span class="detail-tag">Gelang</span>
+                <h1 class="detail-title">Gelang Kerang Putih</h1>
+
+                <div class="detail-rating-summary">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span>0 (0 Review)</span>
+                </div>
+
+                <h2 class="detail-price-text">Rp 8.000,00</h2>
+
+                <p class="detail-description">
+                    Hadirkan keindahan alam laut di pergelangan tanganmu. Gelang Kerang Nacralis dibuat dari kerang asli pilihan yang dipoles halus, memancarkan pesona alami yang elegan dan timeless.
+                </p>
+
+                
+                <div class="buy-actions-row">
+                    <button class="btn-buy-now-large" id="btnBuy">Beli Sekarang</button>
+                    <button class="btn-cart-outline" id="btnCart"><i class="fa-solid fa-cart-shopping"></i></button>
+                </div>
+
+                
+                <div id="cartToast" style="display:none; margin-top:10px; padding:10px 16px; background:#1a7a5e; color:#fff; border-radius:8px; font-size:13px; font-weight:500;">
+                    ✓ Produk berhasil ditambahkan ke keranjang!
+                </div>
+
+                
+                <div class="policy-info-grid">
+                    <div class="policy-item">
+                        <h5>Pengiriman Cepat</h5>
+                        <p>2 - 5 Hari Kerja</p>
+                    </div>
+                    <div class="policy-item">
+                        <h5>Gratis Ongkir</h5>
+                        <p>Minimal belanja Rp 50.000</p>
+                    </div>
+                    <div class="policy-item">
+                        <h5>Garansi Retur</h5>
+                        <p>Mudah ditukar dalam 7 hari</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="recommendations-section">
+            <h3 class="section-title-large">Yuk Lirik Rekomendasi Lainnya</h3>
+            <div class="recommendations-grid">
+                <div class="rec-card" onclick="window.location='detailProduk.html'" style="cursor:pointer;">
+                    <div class="rec-img-box">
+                        <img src="assets/gelangPinkCerah1.jpeg" alt="Gelang Kerang Warna" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <h4 class="rec-title">Gelang Kerang Warna</h4>
+                    <div class="rec-rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span>0 (0 Reviews)</span>
+                    </div>
+                    <span class="rec-price">Rp 10.000,00</span>
+                </div>
+                <div class="rec-card" onclick="window.location='detailProduk.html'" style="cursor:pointer;">
+                    <div class="rec-img-box">
+                        <img src="assets/gelangOrange1.jpeg" alt="Gelang Kerang Warna" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <h4 class="rec-title">Gelang Kerang Warna</h4>
+                    <div class="rec-rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span>0 (0 Reviews)</span>
+                    </div>
+                    <span class="rec-price">Rp 10.000,00</span>
+                </div>
+                <div class="rec-card" onclick="window.location='detailProduk.html'" style="cursor:pointer;">
+                    <div class="rec-img-box">
+                        <img src="assets/gelangKerangPutih1.1.jpeg" alt="Gelang Kerang Warna" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <h4 class="rec-title">Gelang Kerang Warna</h4>
+                    <div class="rec-rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span>0 (0 Reviews)</span>
+                    </div>
+                    <span class="rec-price">Rp 10.000,00</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="ratings-overview-section">
+            <h3 class="section-title-large">Rating &amp; Ulasan Pembeli</h3>
+            <p class="ratings-subtitle">Ulasan jujur dan terverifikasi langsung dari teman-teman yang sudah memakai koleksi perhiasan Nacralis</p>
+            <div class="ratings-summary-flex">
+                <div class="overall-rating-box">
+                    <div class="big-rating-number">0</div>
+                    <div class="big-rating-stars">
+                        <i class="fa-solid fa-star empty"></i>
+                        <i class="fa-solid fa-star empty"></i>
+                        <i class="fa-solid fa-star empty"></i>
+                        <i class="fa-solid fa-star empty"></i>
+                        <i class="fa-solid fa-star empty"></i>
+                    </div>
+                </div>
+                <div class="bars-breakdown">
+                    <div class="bar-row">
+                        <span class="star-lbl">5 <i class="fa-solid fa-star"></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                        <span class="pct-lbl">0%</span>
+                    </div>
+                    <div class="bar-row">
+                        <span class="star-lbl">4 <i class="fa-solid fa-star"></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                        <span class="pct-lbl">0%</span>
+                    </div>
+                    <div class="bar-row">
+                        <span class="star-lbl">3 <i class="fa-solid fa-star"></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                        <span class="pct-lbl">0%</span>
+                    </div>
+                    <div class="bar-row">
+                        <span class="star-lbl">2 <i class="fa-solid fa-star"></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                        <span class="pct-lbl">0%</span>
+                    </div>
+                    <div class="bar-row">
+                        <span class="star-lbl">1 <i class="fa-solid fa-star"></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                        <span class="pct-lbl">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reviews-comments-list" id="detailReviewsContainer">
+                <div class="empty-state-box" style="padding: 20px 0; color: #8c8c8c; text-align: left; align-items: flex-start;">
+                    <p style="font-size: 15px; font-weight: 500; color: #8c8c8c;">Belum ada ulasan</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footerTop">
+            <div class="footerLeft">
+                <h1 class="footerLinkTitle contactLeftTitle">Contact</h1>
+                <ul class="contactList">
+                    <li class="contactItem contactNo"> <i class="fas fa-phone"></i> 085792571057</li>
+                    <li class="contactItem contactMail"> <i class="fas fa-envelope"></i> nacralis@gmail.com</li>
+                    <li class="contactItem contactLocation"> <i class="fas fa-location-pin"></i> Jl. Tukad Citarum 2, Renon, Denpasar Timur</li>
+                </ul>
+            </div>
+            <div class="footerRight">
+                <ul class="footerRightMenu">
+                    <h1 class="footerLinkTitle">Menu</h1>
+                    <li><a class="footerRightLink" href="index.html#home">Home</a></li>
+                    <li><a class="footerRightLink" href="index.html#product">Product</a></li>
+                    <li><a class="footerRightLink" href="index.html#about">About Us</a></li>
+                    <li><a class="footerRightLink" href="index.html#review">Review</a></li>
+                    <li><a class="footerRightLink" href="contactUs.html">Contact</a></li>
+                </ul>
+                <ul class="footerRightLegal">
+                    <h1 class="footerLinkTitle">Legal</h1>
+                    <li><a class="footerRightLink" href="po&too.html#po">Privacy Policy</a></li>
+                    <li><a class="footerRightLink" href="po&too.html#too">Terms of Office</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footerLine">
+        <div class="footerBottom">
+            <span class="footerCopyright">Copyright © 2026 NACRALIS</span>
+            <ul class="footerSosmed">
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-tiktok"></i></a></li>
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a class="footerSosmedLink tiktok" href=""><i class="fa-brands fa-youtube"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes fadeInToast {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        // ── Thumbnail navigation ─────────────────────────────────────────────────
+        const mainImg       = document.getElementById('mainProductImg');
+        const thumbBoxes    = document.querySelectorAll('.thumb-box');
+        const images        = ['assets/gelangKerang1.jpeg', 'assets/gelangKerang2.jpeg'];
+        let activeIdx       = 0;
+
+        thumbBoxes.forEach((box, i) => {
+            box.addEventListener('click', () => {
+                thumbBoxes.forEach(t => t.classList.remove('active'));
+                box.classList.add('active');
+                mainImg.src = images[i];
+                activeIdx = i;
+            });
+        });
+
+        document.getElementById('thumbPrev').addEventListener('click', () => {
+            if (activeIdx > 0) {
+                activeIdx--;
+                thumbBoxes.forEach(t => t.classList.remove('active'));
+                thumbBoxes[activeIdx].classList.add('active');
+                mainImg.src = images[activeIdx];
+            }
+        });
+        document.getElementById('thumbNext').addEventListener('click', () => {
+            if (activeIdx < images.length - 1) {
+                activeIdx++;
+                thumbBoxes.forEach(t => t.classList.remove('active'));
+                thumbBoxes[activeIdx].classList.add('active');
+                mainImg.src = images[activeIdx];
+            }
+        });
+
+        // ── Buy → WhatsApp ───────────────────────────────────────────────────────
+        document.getElementById('btnBuy').addEventListener('click', () => {
+            const productName = 'Gelang Kerang';
+            const price       = 'Rp 10.000,00';
+            const waNumber    = '085792571057';
+
+            const message =
+                `Halo Nacralis! 👋\n\nSaya ingin memesan produk berikut:\n\n` +
+                `🛍️ *Produk*: ${productName}\n` +
+                `💰 *Harga*: ${price}\n\n` +
+                `Mohon konfirmasinya, terima kasih! 🙏`;
+
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        // ── Cart button ──────────────────────────────────────────────────────────
+        document.getElementById('btnCart').addEventListener('click', () => {
+            const cart = JSON.parse(localStorage.getItem('nacralisCart') || '[]');
+            const item = {
+                name : 'Gelang Kerang',
+                color: '-',
+                price: 10000,
+                img  : 'assets/gelangKerang1.jpeg',
+                qty  : 1
+            };
+
+            const existing = cart.find(c => c.name === item.name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push(item);
+            }
+            localStorage.setItem('nacralisCart', JSON.stringify(cart));
+
+            // Show toast
+            const toast = document.getElementById('cartToast');
+            toast.style.display = 'block';
+            toast.style.animation = 'none';
+            void toast.offsetWidth;
+            toast.style.animation = 'fadeInToast 0.3s ease';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        });
+    </script>
+    <script src="script/navbar.js"></script>
+</body>
+</html>
+
