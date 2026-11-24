@@ -155,41 +155,57 @@ nav.navScrolled .navLink::after{
 
 .heroSection{
     width: 100%;
-    height: 100vh;
+    display: flex;
     align-items: center;
     justify-content: center;
-    display: flex;
-    position: relative;
-    overflow: hidden;
-    background-image: url(../assets/heroLautHd.jpeg);
-    background-size: cover;
-    background-position: center;
+    padding: 8% 50px 40px;
+    background-color: #f5efe6;
 }
-.heroContainer{
+.heroCard{
     width: 100%;
-    max-width: 1400px;
-    padding: 0 4%;
+    max-width: 1300px;
+    height: 82vh;
+    min-height: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+}
+.heroCardBg{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+}
+.heroOverlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(255,250,240,0.78) 0%, rgba(255,250,240,0.45) 50%, rgba(255,250,240,0) 75%);
+}
+.heroContent{
     position: relative;
     z-index: 2;
-}
-.heroDesk{
-    width: 40%;
-    max-width: 450px;
-    color: white;
-    background-color: transparent;
+    padding: 0 6%;
+    max-width: 520px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    margin-top: 180px;
+    gap: 28px;
 }
-.heroDesk p{
-    font-size: 16px;
-    line-height: 1.6;
-    color: #FFFFFF;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+.heroTitle{
+    font-family: "Cinzel", serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 700;
+    color: #2A9D8F;
+    line-height: 1.15;
+    white-space: pre-line;
+}
+.heroDesc{
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3a3a3a;
     font-weight: 400;
 }
 .heroShopBtn{
@@ -198,44 +214,37 @@ nav.navScrolled .navLink::after{
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 30px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 500;
+    gap: 4px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: small;
+    font-weight: 600;
     width: fit-content;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.heroShopBtn::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    border-radius: 0px;
+    background-color: #264653;
+    transform-origin: left;
+    transform: translateX(-100%);
+    transition: all ease 0.3s;
 }
 .heroShopBtn:hover{
-    background-color: #238579;
-    transform: translateY(-2px);
+    transform: translateY(-1.5px);
 }
-.heroRight{
-    width: 58%;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    position: relative;
-}
-.heroImg{
-    width: 100%;
-    max-width: 760px;
-    height: auto;
-    object-fit: contain;
-    animation: floatShell 4s ease-in-out infinite;
-    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
-}
-@keyframes floatShell{
-    0%, 100%{
-        transform: translateY(0);
-    }
-    50%{
-        transform: translateY(-12px);
-    }
-}
-.heroBigTitle{
-    display: none;
+.heroShopBtn:hover::after{
+    transform: translateX(0%);
+    border-radius: 20px;
 }
 .blueButton{
     position: relative;
@@ -451,7 +460,7 @@ nav.navScrolled .navLink::after{
     width: 40%;
 }
 .aboutUsTag{
-    font-size: x-small;
+    font-size: medium;
     color: #8D8D8D;
     margin-right: 10%;
 }
@@ -546,7 +555,7 @@ nav.navScrolled .navLink::after{
 }
 .WCUTag{
     color: #8D8D8D;
-    font-size: x-small;
+    font-size: medium;
     margin-right: 3%;
 }
 .WCUTitle{
@@ -1687,26 +1696,57 @@ footer a{
 @media (max-width: 992px) {
   .account-container {
     flex-direction: column;
+    padding: 0 16px;
+    margin: 20px auto;
+    gap: 20px;
   }
   .sidebar {
     width: 100%;
+    min-height: auto;
+    padding: 18px 16px;
+  }
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 20px;
+  }
+  .sidebar-menu-item {
+    font-size: 14px;
+    gap: 8px;
   }
   .info-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
 }
 
 @media (max-width: 600px) {
+  .account-container {
+    padding: 0 12px;
+  }
+  .sidebar-menu {
+    gap: 10px 14px;
+  }
+  .sidebar-menu-item {
+    font-size: 13px;
+  }
   .top-navbar {
     flex-direction: column;
     height: auto;
     padding: 15px;
+    gap: 12px;
   }
   .search-box {
     width: 100%;
   }
   .top-nav-links {
     gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .info-grid {
     grid-template-columns: 1fr;
@@ -3293,15 +3333,11 @@ footer a{
   .navScrolled {
     width: 85%;
   }
-  .heroContainer {
-    padding: 0 3%;
+  .heroCard {
+    height: 65vh;
   }
-  .heroDesk {
-    width: 48%;
-    max-width: none;
-  }
-  .heroRight {
-    width: 50%;
+  .heroContent {
+    max-width: 460px;
   }
   .productCard {
     width: 28%;
@@ -3336,30 +3372,21 @@ footer a{
     gap: 10px;
   }
   .heroSection {
-    height: auto;
-    min-height: 100vh;
-    padding-top: 100px;
-    padding-bottom: 40px;
+    padding: 100px 3% 30px;
   }
-  .heroContainer {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 30px;
-    padding: 0 5%;
+  .heroCard {
+    height: 60vh;
+    min-height: 380px;
   }
-  .heroDesk {
-    width: 100%;
-    max-width: 600px;
-    margin-top: 0;
-    align-items: center;
+  .heroTitle {
+    font-size: 1.9rem;
   }
-  .heroRight {
-    width: 80%;
-    justify-content: center;
+  .heroContent {
+    max-width: 380px;
+    gap: 20px;
   }
-  .heroImg {
-    max-width: 480px;
+  .heroDesc {
+    font-size: 14px;
   }
   .product-section {
     padding: 6% 5%;
@@ -3483,14 +3510,30 @@ footer a{
   .navScrolled {
     width: 94%;
   }
-  .heroDesk p {
-    font-size: 14px;
+  .heroSection {
+    padding: 90px 3% 24px;
   }
-  .heroRight {
-    width: 90%;
+  .heroCard {
+    height: auto;
+    min-height: 320px;
+    padding: 40px 0;
   }
-  .heroImg {
-    max-width: 340px;
+  .heroCardBg {
+    object-position: 70% center;
+  }
+  .heroOverlay {
+    background: linear-gradient(to right, rgba(255,250,240,0.88) 0%, rgba(255,250,240,0.70) 60%, rgba(255,250,240,0.1) 100%);
+  }
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+  .heroContent {
+    max-width: 320px;
+    padding: 0 5%;
+    gap: 18px;
+  }
+  .heroDesc {
+    font-size: 13px;
   }
   .productCard {
     width: 44%;
@@ -3541,17 +3584,22 @@ footer a{
     display: none;
   }
   .heroSection {
-    padding-top: 90px;
-    padding-bottom: 30px;
+    padding: 80px 4% 20px;
   }
-  .heroDesk {
-    padding: 0 2%;
+  .heroCard {
+    min-height: 280px;
+    border-radius: 16px;
   }
-  .heroRight {
-    width: 100%;
+  .heroTitle {
+    font-size: 1.25rem;
   }
-  .heroImg {
-    max-width: 280px;
+  .heroContent {
+    max-width: 260px;
+    gap: 16px;
+  }
+  .heroDesc {
+    font-size: 12px;
+    line-height: 1.6;
   }
   .product-section {
     padding: 8% 4%;
@@ -3624,12 +3672,11 @@ footer a{
 }
 
 @media (max-width: 480px) {
-  .heroImg {
-    max-width: 240px;
+  .heroCard {
+    min-height: 240px;
   }
-  .heroShopBtn {
-    padding: 10px 22px;
-    font-size: 13px;
+  .heroContent {
+    max-width: 220px;
   }
   .productCard {
     width: 95%;
@@ -3655,5 +3702,104 @@ footer a{
   .navLogin {
     padding: 6px 14px;
     font-size: x-small;
+  }
+}
+
+@media (max-width: 900px) {
+  .contactUs {
+    padding-top: 100px;
+    min-height: auto;
+  }
+}
+
+.nacralis-toast-container {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  width: 90%;
+  max-width: 420px;
+}
+
+.nacralis-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  animation: toastSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nacralis-toast.hide {
+  opacity: 0;
+  transform: translateY(-15px);
+}
+
+.nacralis-toast i {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.nacralis-toast.toast-success {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.nacralis-toast.toast-success i {
+  color: #22c55e;
+}
+
+.nacralis-toast.toast-warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.nacralis-toast.toast-warning i {
+  color: #f59e0b;
+}
+
+.nacralis-toast.toast-error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.nacralis-toast.toast-error i {
+  color: #ef4444;
+}
+
+.nacralis-toast.toast-info {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+  color: #115e59;
+}
+
+.nacralis-toast.toast-info i {
+  color: #2A9D8F;
+}
+
+@keyframes toastSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

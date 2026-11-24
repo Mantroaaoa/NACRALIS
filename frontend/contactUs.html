@@ -23,7 +23,7 @@
             
             <li class="navItem"><a class="navLogin" href="login.html">Login</a></li>
             
-            <li class="navItem"><a class="navContact blueButton" href="contact.html">Contact <i class="fas fa-arrow-right"></i></a></li>
+            <li class="navItem"><a class="navContact blueButton" href="contactUs.html">Contact <i class="fas fa-arrow-right"></i></a></li>
         </ul>
     </nav>
 
@@ -156,5 +156,37 @@
     </footer>
 
     <script src="script/navbar.js"></script>
+    <script>
+        function showToast(message, type = 'info') {
+            let container = document.getElementById('nacralisToastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'nacralisToastContainer';
+                container.className = 'nacralis-toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `nacralis-toast toast-${type}`;
+            let icon = 'fa-circle-info';
+            if (type === 'success') icon = 'fa-circle-check';
+            if (type === 'warning' || type === 'error') icon = 'fa-circle-exclamation';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 350);
+            }, 3200);
+        }
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('Terima kasih! Pesanmu berhasil terkirim. Kami akan segera menghubungimu.', 'success');
+                contactForm.reset();
+            });
+        }
+    </script>
 </body>
 </html>

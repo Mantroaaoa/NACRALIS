@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../syle.css">
     <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
@@ -123,7 +122,6 @@
     </div>
 
     <script>
-        // Profile dropdown toggle logic
         const profileToggleBtn = document.getElementById('profileToggleBtn');
         const profileDropdown = document.getElementById('profileDropdown');
 
@@ -132,7 +130,6 @@
             profileToggleBtn.classList.toggle('active');
         });
 
-        // Reviews management logic
         const reviewModal = document.getElementById('reviewModal');
         const openAddReviewBtn = document.getElementById('openAddReviewBtn');
         const closeReviewModalBtn = document.getElementById('closeReviewModalBtn');
@@ -206,7 +203,6 @@
             });
         }
 
-        // Star picker interactive hover & click
         starOptions.forEach(star => {
             star.addEventListener('mouseenter', () => {
                 const hoverVal = parseInt(star.getAttribute('data-rating'));
@@ -322,6 +318,9 @@
             reviews = reviews.filter(r => r.id !== id);
             setReviews(reviews);
             loadReviews();
+            if (typeof showToast === 'function') {
+                showToast('Ulasan berhasil dihapus.', 'info');
+            }
         };
 
         if (openAddReviewBtn) {
@@ -348,7 +347,13 @@
             const comment = document.getElementById('reviewComment').value.trim();
             const rating = currentRating;
 
-            // Get logged in user details for review profile display on home page
+            if (!comment) {
+                if (typeof showToast === 'function') {
+                    showToast('Yuk, tulis ulasanmu dulu sebelum mengirim ya!', 'warning');
+                }
+                return;
+            }
+
             const userProfile = JSON.parse(localStorage.getItem('nacralisProfile') || 'null');
             const currentNacUser = JSON.parse(localStorage.getItem('nacralisUser') || 'null');
             let authorName = 'Dharmantra';
@@ -362,7 +367,6 @@
             let reviews = getReviews();
 
             if (id) {
-                // Update existing review
                 const index = reviews.findIndex(r => r.id === id);
                 if (index !== -1) {
                     reviews[index].productName = productName;
@@ -372,7 +376,6 @@
                     if (!reviews[index].userAvatar) reviews[index].userAvatar = userPhoto;
                 }
             } else {
-                // Create new review
                 const today = new Date();
                 const day = today.getDate();
                 const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -396,6 +399,9 @@
             setReviews(reviews);
             closeModal();
             loadReviews();
+            if (typeof showToast === 'function') {
+                showToast(id ? 'Ulasan berhasil diperbarui!' : 'Ulasanmu berhasil dikirimkan!', 'success');
+            }
         });
 
         document.addEventListener('DOMContentLoaded', loadReviews);

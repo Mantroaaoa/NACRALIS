@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../syle.css">
     <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
@@ -97,7 +96,7 @@
             <section class="content-card">
                 <div class="card-header-row">
                     <h3>Personal Information</h3>
-                    <button class="btn-edit">
+                    <button class="btn-edit" id="btnEditPersonal">
                         <span>Edit</span>
                         <i class="fa-regular fa-pen-to-square"></i>
                     </button>
@@ -129,7 +128,7 @@
             <section class="content-card">
                 <div class="card-header-row">
                     <h3>Adress</h3>
-                    <button class="btn-edit">
+                    <button class="btn-edit" id="btnEditAddress">
                         <span>Edit</span>
                         <i class="fa-regular fa-pen-to-square"></i>
                     </button>
@@ -152,6 +151,64 @@
         </main>
     </div>
 
-    <script src="script/account.js"></script>
+    <div class="modal-overlay" id="personalInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Informasi Pribadi</h3>
+                <button class="modal-close-btn" id="closePersonalModalBtn">&times;</button>
+            </div>
+            <form id="personalInfoForm">
+                <div class="form-group">
+                    <label for="inputFirstName">Nama Depan</label>
+                    <input type="text" id="inputFirstName" placeholder="Masukkan nama depan" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputLastName">Nama Belakang</label>
+                    <input type="text" id="inputLastName" placeholder="Masukkan nama belakang">
+                </div>
+                <div class="form-group">
+                    <label for="inputPhone">Nomor Telepon</label>
+                    <input type="text" id="inputPhone" placeholder="Contoh: 085792571057">
+                </div>
+                <div class="form-group">
+                    <label for="inputDob">Tanggal Lahir</label>
+                    <input type="text" id="inputDob" placeholder="DD/MM/YYYY">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelPersonalModalBtn">Batal</button>
+                    <button type="submit" class="btn-submit">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileAddressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Alamat</h3>
+                <button class="modal-close-btn" id="closeProfileAddressModalBtn">&times;</button>
+            </div>
+            <form id="profileAddressForm">
+                <div class="form-group">
+                    <label for="inputCountry">Negara</label>
+                    <input type="text" id="inputCountry" placeholder="Contoh: Indonesia" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputCity">Kota</label>
+                    <input type="text" id="inputCity" placeholder="Contoh: Denpasar" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputAddress">Alamat Lengkap</label>
+                    <textarea id="inputAddress" rows="3" placeholder="Jl. ..., Kecamatan, Kabupaten/Kota" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelProfileAddressModalBtn">Batal</button>
+                    <button type="submit" class="btn-submit">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script/account.js?v=2.1"></script>
 </body>
 </html>

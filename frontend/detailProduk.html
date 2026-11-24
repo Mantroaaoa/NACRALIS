@@ -288,7 +288,6 @@
         }
     </style>
     <script>
-        // ── Colour map ──────────────────────────────────────────────────────────
         const colorBtns       = document.querySelectorAll('.color-btn');
         const mainImg         = document.getElementById('mainProductImg');
         const thumbList       = document.getElementById('thumbList');
@@ -333,7 +332,6 @@
             });
         });
 
-        // Thumbnail arrow navigation
         document.getElementById('thumbPrev').addEventListener('click', () => {
             if (activeThumbIndex > 0) {
                 activeThumbIndex--;
@@ -353,7 +351,6 @@
             }
         });
 
-        // ── Buy → WhatsApp ──────────────────────────────────────────────────────
         document.getElementById('btnBuy').addEventListener('click', () => {
             const activeBtn  = document.querySelector('.color-btn.active');
             const colorName  = activeBtn ? activeBtn.dataset.name : 'tidak dipilih';
@@ -366,12 +363,10 @@
             window.open(waUrl, '_blank');
         });
 
-        // ── Cart button ─────────────────────────────────────────────────────────
         document.getElementById('btnCart').addEventListener('click', () => {
             const activeBtn  = document.querySelector('.color-btn.active');
             const colorName  = activeBtn ? activeBtn.dataset.name : 'tidak dipilih';
 
-            // Store in localStorage
             const cart = JSON.parse(localStorage.getItem('nacralisCart') || '[]');
             const item = {
                 name: 'Gelang Kerang Warna',
@@ -389,16 +384,14 @@
             }
             localStorage.setItem('nacralisCart', JSON.stringify(cart));
 
-            // Show toast
             const toast = document.getElementById('cartToast');
             toast.style.display = 'block';
             toast.style.animation = 'none';
-            void toast.offsetWidth; // reflow
+            void toast.offsetWidth;
             toast.style.animation = 'fadeInToast 0.3s ease';
             setTimeout(() => { toast.style.display = 'none'; }, 2500);
         });
 
-        // Init thumbnails click on page load
         updateThumbnails('assets/gelangPinkCerah1.jpeg', 'assets/gelangPinkCerah2.jpeg');
     </script>
     <script src="script/navbar.js"></script>

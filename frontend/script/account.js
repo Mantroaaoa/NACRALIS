@@ -1,4 +1,26 @@
 
+function showToast(message, type = 'info') {
+    let container = document.getElementById('nacralisToastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'nacralisToastContainer';
+        container.className = 'nacralis-toast-container';
+        document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    toast.className = `nacralis-toast toast-${type}`;
+    let icon = 'fa-circle-info';
+    if (type === 'success') icon = 'fa-circle-check';
+    if (type === 'warning' || type === 'error') icon = 'fa-circle-exclamation';
+    toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add('hide');
+        setTimeout(() => toast.remove(), 350);
+    }, 3000);
+}
+
 const nacralisUser = JSON.parse(localStorage.getItem('nacralisUser') || 'null');
 if (!nacralisUser) {
     window.location.href = 'login.html';
@@ -209,44 +231,218 @@ function applyAvatar(el, initials, sizePx) {
         });
     }
 
-    const editBtns = document.querySelectorAll('.btn-edit');
-    editBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const card = btn.closest('.content-card');
-            if (!card) return;
-            const title = card.querySelector('h3')?.textContent?.trim();
-            const pp = getProfile();
+    const btnEditPersonal = document.getElementById('btnEditPersonal');
+    const modalPersonal   = document.getElementById('personalInfoModal');
+    const closePersonal   = document.getElementById('closePersonalModalBtn');
+    const cancelPersonal  = document.getElementById('cancelPersonalModalBtn');
+    const formPersonal    = document.getElementById('personalInfoForm');
 
-            if (title === 'Personal Information') {
-                const fn = prompt('First Name:', pp.firstName || '');
-                if (fn === null) return;
-                const ln = prompt('Last Name:', pp.lastName || '');
-                if (ln === null) return;
-                const ph = prompt('Phone Number:', pp.phone || '');
-                if (ph === null) return;
-                const dob = prompt('Date of Birth (DD/MM/YYYY):', pp.dob || '');
-                if (dob === null) return;
-                pp.firstName = fn.trim();
-                pp.lastName  = ln.trim();
-                pp.phone     = ph.trim();
-                pp.dob       = dob.trim();
-                saveProfile(pp);
-                renderAll();
-            } else if (title === 'Adress' || title === 'Address') {
-                const country = prompt('Country:', pp.country || '');
-                if (country === null) return;
-                const city = prompt('City:', pp.city || '');
-                if (city === null) return;
-                const address = prompt('Full Address:', pp.address || '');
-                if (address === null) return;
-                pp.country = country.trim();
-                pp.city    = city.trim();
-                pp.address = address.trim();
-                saveProfile(pp);
-                renderAll();
-            }
+    const btnEditAddress  = document.getElementById('btnEditAddress');
+    const modalAddress    = document.getElementById('profileAddressModal');
+    const closeAddress    = document.getElementById('closeProfileAddressModalBtn');
+    const cancelAddress   = document.getElementById('cancelProfileAddressModalBtn');
+    const formAddress     = document.getElementById('profileAddressForm');
+
+    if (btnEditPersonal && modalPersonal) {
+        btnEditPersonal.addEventListener('click', () => {
+            const pp = getProfile();
+            document.getElementById('inputFirstName').value = pp.firstName || '';
+            document.getElementById('inputLastName').value  = pp.lastName || '';
+            document.getElementById('inputPhone').value     = pp.phone || '';
+            document.getElementById('inputDob').value       = pp.dob || '';
+            modalPersonal.classList.add('show');
         });
-    });
+    }
+
+    if (closePersonal && modalPersonal) closePersonal.addEventListener('click', () => modalPersonal.classList.remove('show'));
+    if (cancelPersonal && modalPersonal) cancelPersonal.addEventListener('click', () => modalPersonal.classList.remove('show'));
+
+    if (formPersonal && modalPersonal) {
+        formPersonal.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pp = getProfile();
+            pp.firstName = document.getElementById('inputFirstName').value.trim();
+            pp.lastName  = document.getElementById('inputLastName').value.trim();
+            pp.phone     = document.getElementById('inputPhone').value.trim();
+            pp.dob       = document.getElementById('inputDob').value.trim();
+            saveProfile(pp);
+            renderAll();
+            modalPersonal.classList.remove('show');
+            showToast('Informasi pribadi berhasil diperbarui!', 'success');
+        });
+    }
+
+    if (btnEditAddress && modalAddress) {
+        btnEditAddress.addEventListener('click', () => {
+            const pp = getProfile();
+            document.getElementById('inputCountry').value = pp.country || '';
+            document.getElementById('inputCity').value    = pp.city || '';
+            document.getElementById('inputAddress').value = pp.address || '';
+            modalAddress.classList.add('show');
+        });
+    }
+
+    if (closeAddress && modalAddress) closeAddress.addEventListener('click', () => modalAddress.classList.remove('show'));
+    if (cancelAddress && modalAddress) cancelAddress.addEventListener('click', () => modalAddress.classList.remove('show'));
+
+    if (formAddress && modalAddress) {
+        formAddress.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pp = getProfile();
+            pp.country = document.getElementById('inputCountry').value.trim();
+            pp.city    = document.getElementById('inputCity').value.trim();
+            pp.address = document.getElementById('inputAddress').value.trim();
+            saveProfile(pp);
+            renderAll();
+            modalAddress.classList.remove('show');
+            showToast('Alamat berhasil diperbarui!', 'success');
+        });
+    }
+})();
+
+(function initDaftarAlamat() {
+    const listContainer = document.getElementById('addressListContainer');
+    const openAddBtn    = document.getElementById('openAddModalBtn');
+    const modal         = document.getElementById('addressModal');
+    const closeBtn      = document.getElementById('closeModalBtn');
+    const cancelBtn     = document.getElementById('cancelModalBtn');
+    const form          = document.getElementById('addressForm');
+
+    if (!listContainer) return;
+
+    const ADDRESS_KEY = 'nacralisAddresses';
+
+    function getAddresses() {
+        let stored = localStorage.getItem(ADDRESS_KEY);
+        if (!stored) {
+            const pp = getProfile();
+            const initial = [
+                {
+                    id: 'addr-1',
+                    label: 'Rumah',
+                    name: (pp.firstName + ' ' + pp.lastName).trim() || 'Dharmantra',
+                    phone: pp.phone || '085792571057',
+                    fullAddress: pp.address || 'Jl. Tukad Citarum No. 2, Renon, Denpasar Timur, Bali',
+                    isPrimary: true
+                }
+            ];
+            localStorage.setItem(ADDRESS_KEY, JSON.stringify(initial));
+            return initial;
+        }
+        try {
+            return JSON.parse(stored) || [];
+        } catch(e) {
+            return [];
+        }
+    }
+
+    function saveAddresses(arr) {
+        localStorage.setItem(ADDRESS_KEY, JSON.stringify(arr));
+    }
+
+    function renderAddresses() {
+        const addrs = getAddresses();
+        listContainer.innerHTML = '';
+
+        if (addrs.length === 0) {
+            listContainer.innerHTML = `
+                <div class="empty-state-box" style="padding: 60px 20px; background:#fff; border-radius:20px; text-align:center;">
+                    <i class="fa-solid fa-map-location-dot" style="font-size:48px; color:#d1d5db; margin-bottom:8px;"></i>
+                    <p style="font-size:16px; font-weight:600; color:#555; margin:0;">Belum ada alamat tersimpan</p>
+                    <p style="font-size:13px; color:#888; margin:4px 0 0 0;">Yuk tambahkan alamat pengirimanmu agar belanja makin gampang!</p>
+                </div>
+            `;
+            return;
+        }
+
+        addrs.forEach(addr => {
+            const card = document.createElement('div');
+            card.className = 'address-card';
+            card.innerHTML = `
+                <div class="address-card-top">
+                    <span class="address-label">${addr.label}</span>
+                    ${addr.isPrimary ? '<span class="primary-badge"><i class="fa-solid fa-circle-check"></i> Alamat Utama</span>' : ''}
+                </div>
+                <div class="address-recipient">${addr.name} (${addr.phone})</div>
+                <div class="address-full">${addr.fullAddress}</div>
+                <div class="address-actions">
+                    ${!addr.isPrimary ? `<a class="address-action-link" onclick="setPrimaryAddress('${addr.id}')">Jadikan Utama</a>` : ''}
+                    <a class="address-action-link" onclick="deleteAddress('${addr.id}')" style="color:#dc2626;">Hapus</a>
+                </div>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+
+    window.setPrimaryAddress = function(id) {
+        const addrs = getAddresses();
+        addrs.forEach(a => a.isPrimary = (a.id === id));
+        saveAddresses(addrs);
+        renderAddresses();
+        showToast('Alamat utama berhasil diperbarui!', 'success');
+    };
+
+    window.deleteAddress = function(id) {
+        let addrs = getAddresses();
+        addrs = addrs.filter(a => a.id !== id);
+        if (addrs.length > 0 && !addrs.some(a => a.isPrimary)) {
+            addrs[0].isPrimary = true;
+        }
+        saveAddresses(addrs);
+        renderAddresses();
+        showToast('Alamat berhasil dihapus.', 'info');
+    };
+
+    if (openAddBtn && modal) {
+        openAddBtn.addEventListener('click', () => {
+            if (form) form.reset();
+            modal.classList.add('show');
+        });
+    }
+
+    function closeModal() {
+        if (modal) modal.classList.remove('show');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const label = document.getElementById('labelAlamat').value.trim();
+            const name  = document.getElementById('namaPenerima').value.trim();
+            const phone = document.getElementById('noTelepon').value.trim();
+            const full  = document.getElementById('alamatLengkap').value.trim();
+            const isPrim = document.getElementById('isPrimary').checked;
+
+            if (!label || !name || !phone || !full) {
+                showToast('Mohon lengkapi semua kolom alamat ya!', 'warning');
+                return;
+            }
+
+            const addrs = getAddresses();
+            if (isPrim || addrs.length === 0) {
+                addrs.forEach(a => a.isPrimary = false);
+            }
+
+            addrs.unshift({
+                id: 'addr-' + Date.now(),
+                label: label,
+                name: name,
+                phone: phone,
+                fullAddress: full,
+                isPrimary: isPrim || addrs.length === 0
+            });
+
+            saveAddresses(addrs);
+            closeModal();
+            renderAddresses();
+            showToast('Alamat baru berhasil ditambahkan!', 'success');
+        });
+    }
+
+    renderAddresses();
 })();
 
 (function initSearch() {

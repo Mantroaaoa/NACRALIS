@@ -249,7 +249,6 @@
         }
     </style>
     <script>
-        // ── Thumbnail navigation ─────────────────────────────────────────────────
         const mainImg       = document.getElementById('mainProductImg');
         const thumbBoxes    = document.querySelectorAll('.thumb-box');
         const images        = ['assets/gelangKerang1.jpeg', 'assets/gelangKerang2.jpeg'];
@@ -281,7 +280,6 @@
             }
         });
 
-        // ── Buy → WhatsApp ───────────────────────────────────────────────────────
         document.getElementById('btnBuy').addEventListener('click', () => {
             const productName = 'Gelang Kerang';
             const price       = 'Rp 10.000,00';
@@ -296,7 +294,6 @@
             window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
         });
 
-        // ── Cart button ──────────────────────────────────────────────────────────
         document.getElementById('btnCart').addEventListener('click', () => {
             const cart = JSON.parse(localStorage.getItem('nacralisCart') || '[]');
             const item = {
@@ -315,7 +312,6 @@
             }
             localStorage.setItem('nacralisCart', JSON.stringify(cart));
 
-            // Show toast
             const toast = document.getElementById('cartToast');
             toast.style.display = 'block';
             toast.style.animation = 'none';

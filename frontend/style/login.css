@@ -409,7 +409,10 @@ body {
         height: auto;
         overflow: visible;
         padding: 24px 24px 32px;
-        display: block;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        align-items: start;
         transition: none;
     }
 
@@ -418,6 +421,8 @@ body {
     }
 
     .formContent {
+        grid-column: 1;
+        grid-row: 1;
         padding: 0;
         width: 100%;
         max-width: 460px;
@@ -519,5 +524,97 @@ body {
     .loginSosmed {
         width: 36px;
         height: 36px;
+    }
+}
+
+.nacralis-toast-container {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    width: 90%;
+    max-width: 420px;
+}
+
+.nacralis-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1f2937;
+    border: 1px solid #e5e7eb;
+    animation: toastSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nacralis-toast.hide {
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+.nacralis-toast i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.nacralis-toast.toast-success {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.nacralis-toast.toast-success i {
+    color: #22c55e;
+}
+
+.nacralis-toast.toast-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.nacralis-toast.toast-warning i {
+    color: #f59e0b;
+}
+
+.nacralis-toast.toast-error {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.nacralis-toast.toast-error i {
+    color: #ef4444;
+}
+
+.nacralis-toast.toast-info {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+    color: #115e59;
+}
+
+.nacralis-toast.toast-info i {
+    color: #2A9D8F;
+}
+
+@keyframes toastSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }

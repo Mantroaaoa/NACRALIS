@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -17,7 +17,7 @@
             <li class="navItem"><a class="navLink" href="index.html#product">Product</a></li>
             <li class="navItem"><a class="navLink" href="index.html#about">About Us</a></li>
             <li class="navItem"><a class="navLink" href="index.html#review">Review</a></li>
-            <li class="navItem"><a class="navLink" href="contactUs.html">Contack</a></li>
+            <li class="navItem"><a class="navLink" href="contactUs.html">Contact</a></li>
         </ul>
         <ul class="navRight">
             <li class="navItem"><a class="navLogin" href="login.html">Login</a></li>
@@ -113,7 +113,6 @@
         const WA_NUMBER  = '085792571057';
         const ITEM_PRICE = 10000;
 
-        // ── Read & save cart ────────────────────────────────────────────────────
         function getCart() {
             return JSON.parse(localStorage.getItem('nacralisCart') || '[]');
         }
@@ -121,7 +120,6 @@
             localStorage.setItem('nacralisCart', JSON.stringify(cart));
         }
 
-        // ── Render all cart items ───────────────────────────────────────────────
         function renderCart() {
             const cart       = getCart();
             const listEl     = document.getElementById('cartCardList');
@@ -179,7 +177,6 @@
             updateSummary(cart);
         }
 
-        // ── Update order summary panel ──────────────────────────────────────────
         function updateSummary(cart) {
             cart = cart || getCart();
             const totalQty = cart.reduce((s, i) => s + (i.qty || 1), 0);
@@ -192,7 +189,6 @@
             document.getElementById('totalPaymentVal').textContent = fmt;
         }
 
-        // ── Event delegation ────────────────────────────────────────────────────
         document.addEventListener('click', function(e) {
             const idx = parseInt(e.target.dataset.index);
 
@@ -221,7 +217,6 @@
                 renderCart();
 
             } else if (e.target.classList.contains('checkoutBtn') || e.target.closest('.checkoutBtn')) {
-                // ── WhatsApp checkout & Save order to Pesanan Saya ──
                 const cart = getCart();
                 if (cart.length === 0) return;
 
@@ -262,7 +257,6 @@
             }
         });
 
-        // ── Init on page load ───────────────────────────────────────────────────
         renderCart();
     </script>
     <script src="script/navbar.js"></script>
